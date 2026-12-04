@@ -62,6 +62,12 @@ section{padding:64px 0 10px}
 .lock .k{font-family:Consolas,monospace;font-size:13px;letter-spacing:3px;color:var(--crt)}
 .lock .big{font-size:22px;font-weight:900;color:#EFE6D2;margin:6px 0 4px;line-height:1.5}
 .lock p{margin:0}
+.files{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.file{display:block;text-decoration:none;border:2px solid var(--ink);border-radius:12px;padding:14px 18px;background:var(--label)}
+.file:hover,.file:focus-visible{background:#fff;outline:none}
+.file b{display:block;font-size:16px}
+.file span{font-size:13.5px;color:var(--muted)}
+.note{font-size:14px;color:var(--muted);margin-top:12px}
 
 footer{margin-top:70px;background:var(--dark);color:#9b9282;text-align:center;padding:40px 20px;font-size:13px}
 footer .t{font-size:34px;font-weight:900;font-style:italic;color:#EFE6D2;letter-spacing:-1px}
@@ -72,11 +78,10 @@ footer .q{color:var(--crt);font-size:14px;letter-spacing:1px;margin:10px 0}
   .hero{min-height:480px}.hero h1{font-size:84px;letter-spacing:-4px}.hero .concept{font-size:19px}
   .hero .stripes{width:120px;right:-70px}
   .facts .wrap{grid-template-columns:1fr 1fr}.facts div.f:nth-child(3){border-left:0;padding-left:0}
-  .docs,.lock{grid-template-columns:1fr}
+  .docs,.lock,.files{grid-template-columns:1fr}
   .wrap{padding:0 16px}
 }
 </style>
-<style>.bside-lock{margin:18px 0 22px;border-radius:12px;border:2px dashed #6b6256;background:repeating-linear-gradient(135deg,#191714 0 14px,#211e1a 14px 28px);color:#9b9282;padding:13px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-family:Consolas,'Noto Sans KR',monospace;font-size:14px;letter-spacing:2px}.bside-lock .t{color:#8FE6A0}.bside-lock .m{font-size:12px;letter-spacing:1px}</style>
 </head>
 <body>
 
@@ -106,7 +111,7 @@ footer .q{color:var(--crt);font-size:14px;letter-spacing:1px;margin:10px 0}
       <div class="pic" style="background-image:url(images/lily.jpg)"><span class="side">SIDE A · STORY</span></div>
       <div class="body">
         <h3>설정집 · 읽는 판</h3>
-        <p>세계, 사람들, 이야기, 게임. 사람이 사라진 지구에서 깨어난 릴리와, 그녀를 지켜보는 AI 하와. 진실은 B면에 잠겨 있습니다.</p>
+        <p>세계, 사람들, 이야기, 게임. 사람이 사라진 지구에서 깨어난 릴리와, 그녀를 지켜보는 AI 하와. 반전은 "B면 듣기"를 눌러야 펼쳐집니다.</p>
         <div class="go">PLAY ▶</div>
       </div>
     </a>
@@ -121,17 +126,18 @@ footer .q{color:var(--crt);font-size:14px;letter-spacing:1px;margin:10px 0}
   </div>
 </section>
 
+
 <section>
-  <div class="trk"><span class="no">TRACK 02</span><h2>SIDE-B</h2></div>
-  <div class="lock">
-    <div class="reel"><i></i><i></i></div>
-    <div>
-      <div class="k">◀◀ SIDE B · LOCKED</div>
-      <p class="big">왜 하와는 인류를 증오하면서, 나만은 살려 두는가.</p>
-      <p>이 테이프는 게임 안에서만 재생됩니다.</p>
-    </div>
+  <div class="trk"><span class="no">TRACK 02</span><h2>기획서 내려받기</h2></div>
+  <div class="files">
+    <a class="file" href="files/SIDE-B_Compact_GDD.png" target="_blank" rel="noopener"><b>압축판 GDD</b><span>한 장 요약 + 아트 바이블 · PNG</span></a>
+    <a class="file" href="files/SIDE-B_OnePage_GDD.png" target="_blank" rel="noopener"><b>One-Page GDD</b><span>세로 상세판 · PNG</span></a>
+    <a class="file" href="files/SIDE-B_Full_GDD.pdf" target="_blank" rel="noopener"><b>풀버전 GDD</b><span>A4 가로 25쪽 · PDF</span></a>
   </div>
+  <p class="note">세 문서 모두 반전(B면)이 접기 없이 들어 있습니다.</p>
 </section>
+
+
 
 </main>
 
