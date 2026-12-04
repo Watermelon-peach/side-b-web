@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SIDE-B 전투 공략서</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&display=swap" rel="stylesheet">
+<style>
+
+:root{--paper:#ECE3CF;--label:#F7F1E3;--ink:#1E1B17;--muted:#6B6256;--orange:#E1602A;--amber:#EFA52E;--teal:#2B8A84;--red:#B5392A;--dark:#191714;--crt:#8FE6A0;--line:#b9ad95}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Noto Sans KR','Malgun Gothic',sans-serif;font-size:15px;line-height:1.75;word-break:keep-all}
+header{background:var(--dark);color:#EFE6D2;padding:40px 24px 30px;position:relative;overflow:hidden}
+header .stripe{position:absolute;right:-40px;top:0;bottom:0;width:220px;transform:skewX(-24deg);background:linear-gradient(90deg,var(--amber) 0 22%,transparent 22% 26%,var(--orange) 26% 48%,transparent 48% 52%,var(--red) 52% 74%,transparent 74% 78%,var(--teal) 78%)}
+header .in{max-width:1080px;margin:0 auto;position:relative}
+header .kick{font-family:Consolas,monospace;color:var(--amber);letter-spacing:3px;font-size:12px}
+header h1{font-size:40px;margin:6px 0 4px;font-weight:900;letter-spacing:-1px}
+header p{margin:0;color:#CFC5AF;max-width:640px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:210px 1fr;gap:32px}
+nav{position:sticky;top:0;align-self:start;padding:24px 0;font-size:13px;max-height:100vh;overflow:auto}
+nav a{display:block;color:var(--ink);text-decoration:none;padding:3px 0 3px 10px;border-left:2px solid var(--line)}
+nav a:hover{border-left-color:var(--orange);color:var(--orange)}
+nav .n{font-family:Consolas,monospace;color:var(--orange);font-size:11px;margin-right:6px}
+main{padding:24px 0 80px;min-width:0}
+section{margin-bottom:46px}
+h2{font-size:26px;font-weight:900;margin:0 0 4px;border-bottom:3px solid var(--ink);padding-bottom:6px;display:flex;gap:10px;align-items:baseline}
+h2 .n{font-family:Consolas,monospace;font-size:14px;color:var(--orange)}
+h2 .en{margin-left:auto;font-family:Consolas,monospace;font-size:11px;color:var(--muted);letter-spacing:2px;font-weight:400}
+h3{font-size:18px;margin:24px 0 6px;font-weight:900}
+p{margin:0 0 10px}
+b{font-weight:800}
+.num{font-family:Consolas,monospace;font-weight:700;color:var(--red)}
+.mono{font-family:Consolas,monospace}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0 14px;background:var(--label);border:2px solid var(--ink)}
+th{background:var(--ink);color:var(--label);text-align:left;padding:6px 9px;font-weight:700}
+td{border-bottom:1.3px dashed var(--line);padding:6px 9px;vertical-align:top}
+td.k{font-weight:800;white-space:nowrap}
+.tw{overflow-x:auto}
+.box{background:var(--label);border:2px solid var(--ink);border-radius:10px;padding:12px 16px;margin:10px 0 14px}
+.box.or{border-top:7px solid var(--orange)}.box.te{border-top:7px solid var(--teal)}.box.am{border-top:7px solid var(--amber)}.box.rd{border-top:7px solid var(--red)}
+.tip{background:var(--dark);color:#E9E0CB;border-radius:10px;padding:12px 16px;margin:10px 0 14px}
+.tip .lab{display:block;font-family:Consolas,monospace;color:var(--crt);font-size:11px;letter-spacing:2px;margin-bottom:2px}
+.tip b{color:var(--amber)}
+.new{display:inline-block;font-family:Consolas,monospace;font-size:10px;font-weight:700;background:var(--teal);color:#fff;border-radius:3px;padding:0 5px;vertical-align:2px;margin-left:3px}
+.formula{font-family:Consolas,'Noto Sans KR',monospace;background:#fff;border:2px solid var(--ink);border-radius:8px;padding:10px 14px;margin:8px 0 12px;font-size:14px;overflow-x:auto;white-space:pre}
+.chip{display:inline-block;border:1.5px solid var(--ink);border-radius:20px;padding:0 9px;font-size:12.5px;margin:2px 3px 2px 0;background:#fff}
+.tl{border-left:3px solid var(--ink);margin:10px 0 14px 8px;padding-left:16px}
+.tl div{position:relative;margin-bottom:8px}
+.tl div::before{content:'';position:absolute;left:-23px;top:8px;width:11px;height:11px;border-radius:50%;background:var(--orange);border:2px solid var(--ink)}
+.tl .t{font-family:Consolas,monospace;font-weight:700;color:var(--red);margin-right:8px}
+.fig{margin:14px 0 18px;background:var(--label);border:2px solid var(--ink);border-radius:10px;padding:12px}
+.figsc{overflow-x:auto}.fig svg{width:100%;height:auto;display:block;font-family:inherit}
+.fig figcaption{font-size:12.5px;color:var(--muted);margin-top:8px}
+.fig.side{float:right;width:220px;margin:4px 0 12px 18px;padding:8px}.fig.side img{width:100%;height:240px;object-fit:cover;object-position:top;border-radius:6px;display:block}
+section::after{content:"";display:block;clear:both}
+@media (max-width:620px){.fig.side{float:none;width:100%;margin:10px 0}.fig.side img{height:300px}}
+/* calculator */
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.calc label{font-size:13px;font-weight:800;display:block;margin-bottom:4px}
+.gbtn{display:flex;flex-wrap:wrap;gap:6px}
+.gbtn button{font:inherit;font-size:13px;border:2px solid var(--ink);background:#fff;border-radius:20px;padding:2px 12px;cursor:pointer}
+.gbtn button.on{background:var(--ink);color:var(--label)}
+.gbtn button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+#out{grid-column:1/-1;background:var(--dark);color:#E9E0CB;border-radius:10px;padding:14px 16px;min-height:96px}
+#out .cap{font-family:Consolas,monospace;color:var(--crt);letter-spacing:2px;font-size:12px}
+#out .big{font-size:20px;font-weight:900;color:var(--amber);margin:2px 0 6px}
+@media (max-width:820px){.wrap{grid-template-columns:minmax(0,1fr);padding:0 16px}nav{position:static;max-height:none;padding-bottom:0}.calc{grid-template-columns:1fr}header h1{font-size:30px}}
+</style>
+<style>.bside-lock{margin:18px 0 22px;border-radius:12px;border:2px dashed #6b6256;background:repeating-linear-gradient(135deg,#191714 0 14px,#211e1a 14px 28px);color:#9b9282;padding:13px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-family:Consolas,'Noto Sans KR',monospace;font-size:14px;letter-spacing:2px}.bside-lock .t{color:#8FE6A0}.bside-lock .m{font-size:12px;letter-spacing:1px}</style>
+</head>
+<body>
+<style>
+.sitebar{background:#0f0e0c;border-bottom:1px solid #3a352d;font-family:'Noto Sans KR',sans-serif}
+.sitebar .in{max-width:1040px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:18px;overflow-x:auto;white-space:nowrap}
+.sitebar .logo{font-weight:900;font-style:italic;font-size:18px;color:#EFE6D2;text-decoration:none;letter-spacing:-.5px;margin-right:auto}
+.sitebar .logo span{color:#EFA52E}
+.sitebar a.l{color:#B8AE9B;text-decoration:none;font-size:14px;padding:2px 0;border-bottom:2px solid transparent}
+.sitebar a.l:hover{color:#EFE6D2}
+.sitebar a.l[aria-current]{color:#EFE6D2;border-bottom-color:#EFA52E}
+</style>
+<div class="sitebar"><div class="in"><a class="logo" href="index.html">SIDE-<span>B</span></a><a class="l" href="index.html">홈</a><a class="l" href="setting.html">설정집</a><a class="l" href="combat.html" aria-current="page">전투 공략서</a></div></div>
+<header><div class="stripe"></div><div class="in">
+  <div class="kick">SIDE-B · COMBAT MANUAL · v0.1</div>
+  <h1>전투 공략서</h1>
+  <p>"두 줄만 알아도 깰 수 있다. 하지만 전부 알면 시청률이 다르다." 모든 규칙, 타이밍, 공식, 회전을 끝까지 파고드는 유저를 위한 문서.</p>
+</div></header>
+
+<div class="wrap">
+<nav aria-label="목차">
+  <a href="#s0"><span class="n">00</span>이 문서 읽는 법</a>
+  <a href="#s1"><span class="n">01</span>용어 사전</a>
+  <a href="#s2"><span class="n">02</span>조작과 타이밍</a>
+  <a href="#s3"><span class="n">03</span>장르 부착 규칙</a>
+  <a href="#s4"><span class="n">04</span>반응 해부</a>
+  <a href="#s5"><span class="n">05</span>반응 계산기</a>
+  <a href="#s6"><span class="n">06</span>피해 공식</a>
+  <a href="#s7"><span class="n">07</span>시청률 게이지 수학</a>
+  <a href="#s8"><span class="n">08</span>크레딧 역할</a>
+  <a href="#s9"><span class="n">09</span>릴리 운용</a>
+  <a href="#s10"><span class="n">10</span>캐릭터 키트</a>
+  <a href="#s11"><span class="n">11</span>회전과 테크닉</a>
+  <a href="#s12"><span class="n">12</span>보스: 가위질</a>
+  <a href="#s13"><span class="n">13</span>노이즈 공략</a>
+  <a href="#s14"><span class="n">14</span>사망 · 다시보기 · 챌린지</a>
+  <a href="#s15"><span class="n">15</span>새로 정한 세부값</a>
+</nav>
+<main>
+
+<section id="s0">
+  <h2><span class="n">00</span>이 문서 읽는 법<span class="en">README</span></h2>
+  <p>이 공략서는 설정집 4-2-4 「전투 상세」를 바탕으로, <b>실제 플레이어가 궁금해할 모든 세부 규칙</b>을 채워 넣은 문서입니다.</p>
+  <div class="box am">
+    <ul style="margin:0;padding-left:18px">
+      <li>모든 수치는 <b>기획 가안</b>이며 프로토타입 검증 뒤 바뀔 수 있습니다.</li>
+      <li><span class="new">NEW</span> 표시는 <b>이 문서에서 처음 정한 값</b>입니다. 2026.12.02에 모두 확정되어 설정집 4-2-4로 옮겼습니다. 목록은 <a href="#s15">15장</a>.</li>
+      <li>스토리 스포일러가 있는 9장 일부는 공개판에서 잠가 두었습니다.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="s1">
+  <h2><span class="n">01</span>용어 사전<span class="en">GLOSSARY</span></h2>
+  <div class="tw"><table>
+    <tr><th style="width:130px">용어</th><th>뜻</th></tr>
+    <tr><td class="k">장르</td><td>캐릭터의 속성. 코미디 · 호러 · 로맨스 · SF · 느와르 · 액션 6종. 릴리만 공백(BLANK).</td></tr>
+    <tr><td class="k">부착</td><td>공격으로 적에게 장르를 묻히는 것. 적 머리 위에 장르 아이콘이 뜬다.</td></tr>
+    <tr><td class="k">분위기</td><td>적에게 <b>먼저</b> 묻어 있던 장르. 반응이 터질 때 <b>부가 효과</b>를 낸다.</td></tr>
+    <tr><td class="k">편집점</td><td>분위기가 깔린 적에게 <b>다른 장르</b>로 들어간 공격. 반응을 터뜨리고 <b>주 효과</b>를 낸다.</td></tr>
+    <tr><td class="k">반응 · 자막</td><td>분위기 + 편집점이 만나 터지는 효과. 장르 쌍에 따라 '코즈믹 호러' 같은 자막이 뜬다(자막은 연출일 뿐, 효과는 두 장르의 조합으로 결정).</td></tr>
+    <tr><td class="k">질림</td><td>같은 반응을 연속으로 쓰면 시청률 게이지가 덜 차는 규칙.</td></tr>
+    <tr><td class="k">컷인</td><td>교대해 들어오는 캐릭터의 등장 공격. 장르가 실린다.</td></tr>
+    <tr><td class="k">크레딧</td><td>캐릭터 역할. 연출(깔기) · 편집(터뜨리기) · 주연(마무리 딜).</td></tr>
+    <tr><td class="k">콘티 · 가위질</td><td>보스가 다음에 쓸 패턴 목록과, 그 패턴을 잘라내는 시스템.</td></tr>
+    <tr><td class="k">하이라이트</td><td>보스의 필살 패턴. 잘리지 않고 약화만 된다.</td></tr>
+    <tr><td class="k">출력 오류 · 재출력</td><td>HP 0으로 이탈하는 것과, 세이브 포인트에서 되살아나는 것.</td></tr>
+  </table></div>
+</section>
+
+<section id="s2">
+  <h2><span class="n">02</span>조작과 타이밍<span class="en">INPUT &amp; TIMING</span></h2>
+  <div class="tw"><table>
+    <tr><th style="width:110px">행동</th><th>규칙</th><th style="width:220px">숨은 값</th></tr>
+    <tr><td class="k">일반 공격</td><td>최대 4연타. <b>4타에만</b> 장르가 실린다.</td><td>4타 부착 내부 쿨 <span class="num">2.5</span>초(캐릭터별, 적별)</td></tr>
+    <tr><td class="k">장르 스킬</td><td>쿨타임 6~12초. 항상 장르를 부착한다.</td><td>내부 쿨 없음 <span class="new">NEW</span></td></tr>
+    <tr><td class="k">클라이맥스</td><td>시청률 게이지 150 소모. 연출 중 무적.</td><td>연출 중 적 시간 정지 <span class="new">NEW</span></td></tr>
+    <tr><td class="k">회피</td><td>스태미나 25 소모. 직후 0.5초간 반격 강화.</td><td>무적 <span class="num">0.3</span>초 · 스태미나 최대 100, 0.5초 쉬면 초당 30 회복 <span class="new">NEW</span></td></tr>
+    <tr><td class="k">저스트 회피</td><td>적 공격이 맞기 직전에 회피하면 성공. 반격 강화가 커진다.</td><td>판정 <span class="num">0.15</span>초 <span class="new">NEW</span></td></tr>
+    <tr><td class="k">교대</td><td>쿨타임 1초. 들어오는 캐릭터가 컷인 공격.</td><td>컷인 중 무적 <span class="num">0.4</span>초 <span class="new">NEW</span></td></tr>
+  </table></div>
+  <figure class="fig"><div class="figsc"><svg viewBox="0 0 780 400" role="img" aria-label="전투 HUD 예시. 대기 캐릭터 초상화 옆에 "지금 교대하면 나올 효과"가 뜨고, 보스 HP 바 아래에 콘티와 가위 게이지가 붙는다." style="min-width:640px"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1E1B17"/></marker><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#F7F1E3"/><line x1="0" y1="0" x2="0" y2="8" stroke="#6B6256" stroke-width="3"/></pattern></defs><rect x="2" y="2" width="776" height="396" rx="12" fill="#2f4a47" stroke="#1E1B17" stroke-width="3"/><text x="390" y="30" text-anchor="middle" font-size="13" fill="#fff" font-weight="800">보스 · 복슬복슬한 큰 나방</text><rect x="250" y="38" width="280" height="12" rx="3" fill="#191714"/><rect x="252" y="40" width="190" height="8" rx="2" fill="#B5392A"/><rect x="262" y="58" width="58" height="34" rx="2" fill="#191714" stroke="#D9CFBA"/><rect x="328" y="58" width="58" height="34" rx="2" fill="#191714" stroke="#D9CFBA"/><rect x="394" y="58" width="58" height="34" rx="2" fill="#191714" stroke="#D9CFBA"/><rect x="460" y="58" width="58" height="34" rx="2" fill="#191714" stroke="#D9CFBA"/><text x="291" y="80" text-anchor="middle" font-size="11" fill="#fff">돌진</text><text x="357" y="80" text-anchor="middle" font-size="11" fill="#fff">장판</text><text x="423" y="80" text-anchor="middle" font-size="11" fill="#EFA52E">★필살</text><text x="489" y="80" text-anchor="middle" font-size="11" fill="#fff">꼬리</text><rect x="540" y="62" width="14" height="26" rx="2" fill="#EFA52E" stroke="#191714"/><rect x="556" y="75" width="14" height="13" rx="2" fill="#EFA52E" stroke="#191714"/><rect x="556" y="62" width="14" height="13" rx="2" fill="none" stroke="#D9CFBA"/><text x="555" y="104" text-anchor="middle" font-size="10.5" fill="#D9CFBA">가위</text><rect x="600" y="16" width="164" height="70" rx="6" fill="#191714" stroke="#EFA52E" stroke-width="2"/><polyline points="610,74 630,68 648,70 664,58 682,60 700,46 716,48 730,36" fill="none" stroke="#EFA52E" stroke-width="2.5"/><text x="610" y="32" font-size="11" fill="#EFA52E" font-weight="800">시청률</text><text x="756" y="32" text-anchor="end" font-size="11" fill="#fff" font-family="Consolas">137/300</text><circle cx="734" cy="122" r="30" fill="#EFA52E" stroke="#191714" stroke-width="2"/><text x="734" y="126" text-anchor="middle" font-size="11" font-weight="800">클라이맥스</text><rect x="604" y="160" width="70" height="44" rx="6" fill="#191714" stroke="#D9CFBA"/><text x="639" y="180" text-anchor="middle" font-size="11" fill="#fff">사이킥</text><text x="639" y="196" text-anchor="middle" font-size="10" fill="#D9CFBA">[1]</text><rect x="604" y="212" width="70" height="44" rx="6" fill="#191714" stroke="#D9CFBA"/><text x="639" y="232" text-anchor="middle" font-size="11" fill="#fff">로봇</text><text x="639" y="248" text-anchor="middle" font-size="10" fill="#D9CFBA">[2]</text><rect x="680" y="164" width="84" height="36" rx="18" fill="#7A4E9A" stroke="#fff" stroke-width="1.5"/><text x="722" y="187" text-anchor="middle" font-size="11" fill="#fff" font-weight="800">지속 피해</text><rect x="680" y="216" width="84" height="36" rx="18" fill="#2B8A84" stroke="#fff" stroke-width="1.5"/><text x="722" y="239" text-anchor="middle" font-size="11" fill="#fff" font-weight="800">범위 폭발</text><text x="722" y="272" text-anchor="middle" font-size="10.5" fill="#EFA52E">↑ 편집 미리보기</text><circle cx="300" cy="230" r="30" fill="#fff" stroke="#1E1B17" stroke-width="2.5"/><line x1="278" y1="222" x2="322" y2="222" stroke="#ddd" stroke-width="1.5"/><line x1="276" y1="236" x2="324" y2="236" stroke="#ddd" stroke-width="1.5"/><circle cx="289" cy="228" r="7" fill="#8FE6A0" stroke="#1E1B17" stroke-width="1.5"/><circle cx="311" cy="228" r="7" fill="#8FE6A0" stroke="#1E1B17" stroke-width="1.5"/><rect x="272.0" y="167" width="56" height="26" rx="13" fill="#E1602A" stroke="#1E1B17" stroke-width="2"/><text x="300" y="185" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">액션</text><text x="300" y="285" text-anchor="middle" font-size="11" fill="#D9CFBA">적 머리 위 = 지금 분위기</text><ellipse cx="430" cy="250" rx="26" ry="40" fill="none" stroke="#F7F1E3" stroke-dasharray="5 4" stroke-width="2"/><text x="430" y="254" text-anchor="middle" font-size="11" fill="#F7F1E3">릴리</text><circle cx="80" cy="320" r="44" fill="none" stroke="#F7F1E3" stroke-width="2"/><circle cx="80" cy="320" r="16" fill="#F7F1E3" opacity=".6"/><text x="80" y="380" text-anchor="middle" font-size="11" fill="#D9CFBA">이동</text><circle cx="720" cy="340" r="32" fill="#F7F1E3" stroke="#191714" stroke-width="2"/><text x="720" y="344" text-anchor="middle" font-size="12" font-weight="800">공격</text><circle cx="652" cy="316" r="22" fill="#F7F1E3"/><text x="652" y="320" text-anchor="middle" font-size="11">스킬</text><circle cx="664" cy="372" r="18" fill="#F7F1E3"/><text x="664" y="376" text-anchor="middle" font-size="11">회피</text><rect x="150" y="360" width="200" height="22" rx="4" fill="#191714"/><rect x="153" y="363" width="140" height="8" rx="2" fill="#8FE6A0"/><text x="156" y="380" font-size="9.5" fill="#D9CFBA">HP · 스태미나</text></svg></div><figcaption>전투 HUD 예시. 대기 캐릭터 초상화 옆에 "지금 교대하면 나올 효과"가 뜨고, 보스 HP 바 아래에 콘티와 가위 게이지가 붙는다.</figcaption></figure>
+  <h3>반격 강화 상세 <span class="new">NEW</span></h3>
+  <p>회피 후 0.5초 안에 나가는 <b>첫 공격</b>의 피해가 <span class="num">+50%</span>. 저스트 회피였다면 <span class="num">+100%</span>이고, 그 공격은 <b>4타가 아니어도 장르를 부착</b>하며 부착 내부 쿨도 무시한다. 고수는 저스트 회피를 "공짜 부착"으로 쓴다.</p>
+</section>
+
+<section id="s3">
+  <h2><span class="n">03</span>장르 부착 규칙<span class="en">ATTACH</span></h2>
+  <h3>한 적에게는 장르가 하나만</h3>
+  <ul>
+    <li>장르가 없는 적에게 부착 → 그 장르가 <b>분위기</b>가 된다. 지속 <span class="num">8</span>초.</li>
+    <li>같은 장르를 또 부착 → 반응 없이 <b>지속 시간만 8초로 갱신</b>.</li>
+    <li>다른 장르를 부착 → 즉시 <b>반응</b>. 분위기는 사라진다.</li>
+    <li>반응 직후 그 적은 <span class="num">1</span>초간 <b>부착 면역</b>. 이 1초 동안 들어온 장르는 버려진다. 예외: 액션 분위기(템포) 반응은 면역을 남기지 않는다.</li>
+  </ul>
+  <div class="tip"><span class="lab">▶ 핵심</span>분위기를 <b>바꾸는 방법은 반응뿐</b>이다. "SF를 깔아 놨는데 호러로 바꾸고 싶다"면 아무 장르로 한 번 터뜨린 뒤 1초 기다렸다가 호러를 깔아야 한다.</div>
+  <figure class="fig"><div class="figsc"><svg viewBox="0 0 780 224" role="img" aria-label="부착 타임라인. 보통은 반응 뒤 1초 면역이 생기지만, 액션 분위기(템포) 반응은 면역 없이 바로 다음 분위기를 깔 수 있다." style="min-width:640px"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1E1B17"/></marker><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#F7F1E3"/><line x1="0" y1="0" x2="0" y2="8" stroke="#6B6256" stroke-width="3"/></pattern></defs><line x1="110" y1="26" x2="110" y2="196" stroke="#d6ccb6"/><text x="110" y="214" text-anchor="middle" font-size="12" font-family="Consolas" fill="#6B6256">0s</text><line x1="218" y1="26" x2="218" y2="196" stroke="#d6ccb6"/><text x="218" y="214" text-anchor="middle" font-size="12" font-family="Consolas" fill="#6B6256">1s</text><line x1="326" y1="26" x2="326" y2="196" stroke="#d6ccb6"/><text x="326" y="214" text-anchor="middle" font-size="12" font-family="Consolas" fill="#6B6256">2s</text><line x1="434" y1="26" x2="434" y2="196" stroke="#d6ccb6"/><text x="434" y="214" text-anchor="middle" font-size="12" font-family="Consolas" fill="#6B6256">3s</text><line x1="542" y1="26" x2="542" y2="196" stroke="#d6ccb6"/><text x="542" y="214" text-anchor="middle" font-size="12" font-family="Consolas" fill="#6B6256">4s</text><line x1="650" y1="26" x2="650" y2="196" stroke="#d6ccb6"/><text x="650" y="214" text-anchor="middle" font-size="12" font-family="Consolas" fill="#6B6256">5s</text><line x1="758" y1="26" x2="758" y2="196" stroke="#d6ccb6"/><text x="758" y="214" text-anchor="middle" font-size="12" font-family="Consolas" fill="#6B6256">6s</text><text x="14" y="70" font-size="13" font-weight="800">보통 반응</text><text x="14" y="88" font-size="11" fill="#6B6256">호러 장판 위</text><rect x="110" y="54" width="270.0" height="28" rx="4" fill="#7A4E9A"/><text x="118" y="73" font-size="12" fill="#fff" font-weight="800">호러 분위기</text><rect x="380.0" y="54" width="108.0" height="28" fill="url(#hatch)" stroke="#6B6256"/><text x="434.0" y="48" text-anchor="middle" font-size="11" fill="#6B6256">면역 1초</text><text x="434" y="74" text-anchor="middle" font-size="16" fill="#B5392A" font-weight="900">✕</text><rect x="542" y="54" width="216" height="28" rx="4" fill="#7A4E9A"/><text x="550" y="73" font-size="12" fill="#fff" font-weight="800">다시 깔림</text><polygon points="104,100 116,100 110,90" fill="#7A4E9A"/><polygon points="320,100 332,100 326,90" fill="#7A4E9A"/><polygon points="536,100 548,100 542,90" fill="#7A4E9A"/><polygon points="752,100 764,100 758,90" fill="#7A4E9A"/><text x="218" y="114" text-anchor="middle" font-size="10.5" fill="#6B6256">▲ 장판 부착(2초 간격)</text><text x="438" y="126" font-size="10.5" fill="#B5392A">✕ 면역 중 들어온 장르는 버려짐</text><text x="14" y="160" font-size="13" font-weight="800">템포 반응</text><text x="14" y="178" font-size="11" fill="#6B6256">액션 분위기</text><rect x="110" y="146" width="270.0" height="28" rx="4" fill="#E1602A"/><text x="118" y="165" font-size="12" fill="#fff" font-weight="800">액션 분위기</text><rect x="390.8" y="146" width="367.2" height="28" rx="4" fill="#7A4E9A"/><text x="398.8" y="165" font-size="12" fill="#fff" font-weight="800">면역 없이 바로 다음 분위기</text><text x="380.0" y="74" text-anchor="middle" font-size="22" fill="#EFA52E" stroke="#1E1B17" stroke-width="1">★</text><text x="380.0" y="166" text-anchor="middle" font-size="22" fill="#EFA52E" stroke="#1E1B17" stroke-width="1">★</text><text x="380.0" y="140" text-anchor="middle" font-size="11" fill="#1E1B17" font-weight="800">★ 반응</text></svg></div><figcaption>부착 타임라인. 보통은 반응 뒤 1초 면역이 생기지만, 액션 분위기(템포) 반응은 면역 없이 바로 다음 분위기를 깔 수 있다.</figcaption></figure>
+  <h3>부착원별 규칙</h3>
+  <div class="tw"><table>
+    <tr><th>부착원</th><th>내부 쿨</th><th>메모</th></tr>
+    <tr><td class="k">평타 4타</td><td><span class="num">2.5</span>초</td><td>주연이 오래 남아 있을 때의 주 부착원</td></tr>
+    <tr><td class="k">장르 스킬</td><td>없음</td><td>쿨타임이 곧 제한</td></tr>
+    <tr><td class="k">교대 컷인</td><td>없음</td><td>모든 캐릭터에게 있음. 편집 역할은 배율과 범위가 크다</td></tr>
+    <tr><td class="k">장판 · 소환물</td><td><span class="num">2</span>초 <span class="new">NEW</span></td><td>연출 역할. 지속 6초, 범위 안의 적마다 2초 간격으로 부착 → 반응이 터져도 면역이 끝나면 다시 깔린다</td></tr>
+    <tr><td class="k">저스트 회피 반격</td><td>무시</td><td>2장 참고</td></tr>
+  </table></div>
+  <div class="tip"><span class="lab">▶ 장판 루프</span>연출의 장판 위에 적을 세워 두면 "깔림 → 터짐 → 1초 → 다시 깔림"이 반복된다. 편집 캐릭터는 장판이 다시 깔리는 순간에 맞춰 들어오면 된다. 이게 연출 역할이 강한 이유다.</div>
+</section>
+
+<section id="s4">
+  <h2><span class="n">04</span>반응 해부<span class="en">REACTIONS</span></h2>
+  <p>반응 1회의 가치는 <b>즉발 200%</b>에 맞춰져 있다(주 효과 약 80%, 부가 효과 약 20%). 처리 순서는 항상 <b>부가 효과 → 주 효과</b>다. <span class="new">NEW</span> 그래서 분위기의 디버프(간파, 오싹함)는 같은 반응의 주 효과에 <b>바로 적용</b>된다.</p>
+  <figure class="fig"><div class="figsc"><svg viewBox="0 0 780 300" role="img" aria-label="편집 규칙. 먼저 깔린 장르가 부가 효과를, 나중에 터뜨린 장르가 주 효과를 정한다." style="min-width:640px"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1E1B17"/></marker><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#F7F1E3"/><line x1="0" y1="0" x2="0" y2="8" stroke="#6B6256" stroke-width="3"/></pattern></defs><rect x="58.0" y="17" width="64" height="26" rx="13" fill="#7A4E9A" stroke="#1E1B17" stroke-width="2"/><text x="90" y="35" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">호러</text><circle cx="90" cy="92" r="34" fill="#fff" stroke="#1E1B17" stroke-width="2.5"/><line x1="64" y1="84" x2="116" y2="84" stroke="#ddd" stroke-width="1.5"/><line x1="62" y1="98" x2="118" y2="98" stroke="#ddd" stroke-width="1.5"/><circle cx="79" cy="90" r="7" fill="#8FE6A0" stroke="#1E1B17" stroke-width="1.5"/><circle cx="101" cy="90" r="7" fill="#8FE6A0" stroke="#1E1B17" stroke-width="1.5"/><text x="90" y="152" text-anchor="middle" font-size="13" font-weight="800">① 분위기</text><text x="90" y="170" text-anchor="middle" font-size="12" fill="#6B6256">먼저 깔린 장르</text><line x1="140" y1="92" x2="222" y2="92" stroke="#1E1B17" stroke-width="3" marker-end="url(#ah)"/><polygon points="250,58 340,58 320,126 230,126" fill="#2B8A84" stroke="#1E1B17" stroke-width="2.5"/><text x="285" y="88" text-anchor="middle" font-size="14" font-weight="900" fill="#fff">SF</text><text x="285" y="108" text-anchor="middle" font-size="12" fill="#fff">교대 컷인</text><text x="285" y="152" text-anchor="middle" font-size="13" font-weight="800">② 편집점</text><text x="285" y="170" text-anchor="middle" font-size="12" fill="#6B6256">나중에 터뜨린 장르</text><line x1="352" y1="92" x2="432" y2="92" stroke="#1E1B17" stroke-width="3" marker-end="url(#ah)"/><rect x="442" y="20" width="324" height="150" rx="10" fill="#191714"/><text x="458" y="44" font-size="12" fill="#8FE6A0" font-family="Consolas" letter-spacing="2">자막 · 코즈믹 호러</text><rect x="458" y="58" width="292" height="44" rx="6" fill="#7A4E9A"/><text x="470" y="77" font-size="12" fill="#fff">부가 효과 (분위기가 정함)</text><text x="470" y="95" font-size="14" fill="#fff" font-weight="800">오싹함 · 감속 30%</text><rect x="458" y="110" width="292" height="48" rx="6" fill="#2B8A84"/><text x="470" y="129" font-size="12" fill="#fff">주 효과 (편집점이 정함)</text><text x="470" y="148" font-size="14" fill="#fff" font-weight="800">와이드 숏 · 범위 폭발 160%</text><line x1="20" y1="196" x2="760" y2="196" stroke="#6B6256" stroke-dasharray="6 5"/><text x="20" y="222" font-size="13" font-weight="800">순서를 뒤집으면</text><rect x="38.0" y="239" width="64" height="26" rx="13" fill="#2B8A84" stroke="#1E1B17" stroke-width="2"/><text x="70" y="257" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">SF</text><line x1="108" y1="252" x2="150" y2="252" stroke="#1E1B17" stroke-width="3" marker-end="url(#ah)"/><rect x="158.0" y="239" width="64" height="26" rx="13" fill="#7A4E9A" stroke="#1E1B17" stroke-width="2"/><text x="190" y="257" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">호러</text><rect x="250" y="232" width="250" height="40" rx="6" fill="#2B8A84"/><text x="262" y="257" font-size="13" fill="#fff" font-weight="800">부가 · 중력장: 적을 끌어모음</text><rect x="510" y="232" width="256" height="40" rx="6" fill="#7A4E9A"/><text x="522" y="257" font-size="13" fill="#fff" font-weight="800">주 · 롱테이크: 6초 지속 피해</text><text x="508" y="292" text-anchor="middle" font-size="12" fill="#6B6256">같은 자막(코즈믹 호러), 다른 결과: "모아서 지지기"</text></svg></div><figcaption>편집 규칙. 먼저 깔린 장르가 부가 효과를, 나중에 터뜨린 장르가 주 효과를 정한다.</figcaption></figure>
+  <h3>편집점 = 주 효과</h3>
+  <div class="tw"><table>
+    <tr><th style="width:84px">편집점</th><th style="width:96px">유형</th><th>효과</th><th>세부 <span class="new">NEW</span></th></tr>
+    <tr><td class="k">코미디</td><td>제어</td><td><b>슬랩스틱</b> · 반경 4m 혼란 2.5초. 혼란한 적끼리 서로 공격</td><td>엘리트는 지속 절반. 보스에겐 가위 게이지 1칸</td></tr>
+    <tr><td class="k">호러</td><td>지속</td><td><b>롱테이크</b> · 6초 동안 합계 200% 도트</td><td>1초마다 33.3%, 터진 순간 공격력으로 고정. 같은 적에 다시 걸면 갱신(중첩 X)</td></tr>
+    <tr><td class="k">로맨스</td><td>지원</td><td><b>클로즈업</b> · 파티 HP 12% 회복 + 다음 교대 캐릭터 공격력 +15%, 8초</td><td>회복량은 터뜨린 캐릭터의 최대 HP 기준. 버프는 교대 전까지 대기</td></tr>
+    <tr><td class="k">SF</td><td>범위</td><td><b>와이드 숏</b> · 반경 5m 폭발 160%</td><td>적 수와 관계없이 각각 160%</td></tr>
+    <tr><td class="k">느와르</td><td>단일 치명</td><td><b>스포트라이트</b> · 단일 260%, 대상 HP 30% 이하면 ×1.5</td><td>치명타 배율 미적용(확률·피해 모두)</td></tr>
+    <tr><td class="k">액션</td><td>즉발</td><td><b>퀵 컷</b> · 대상까지 돌진 연타 220% + 1초 경직</td><td>돌진 경로 폭 2m 안의 적도 같은 피해. 보스에겐 경직 대신 가위 게이지 0.5칸</td></tr>
+  </table></div>
+  <h3>분위기 = 부가 효과</h3>
+  <div class="tw"><table>
+    <tr><th style="width:84px">분위기</th><th>효과</th><th>세부 <span class="new">NEW</span></th></tr>
+    <tr><td class="k">코미디</td><td><b>웃음 트랙</b> · 시청률 게이지 +15</td><td>반응 기본 +12와 따로 더해진다 → 코미디 분위기 반응은 최대 +32(첫 방송 포함)</td></tr>
+    <tr><td class="k">호러</td><td><b>오싹함</b> · 감속 30%, 2초</td><td>범위 주 효과면 맞은 적 전부에 적용</td></tr>
+    <tr><td class="k">로맨스</td><td><b>설렘</b> · 필드 캐릭터에게 보호막(최대 HP 6%)</td><td>보호막은 중첩되지 않고 큰 값으로 갱신. 10초 지속</td></tr>
+    <tr><td class="k">SF</td><td><b>중력장</b> · 반응 지점으로 주변 적을 끌어당김</td><td>반경 6m, 주 효과보다 먼저 발동 → 범위 주 효과의 명중 수가 늘어난다</td></tr>
+    <tr><td class="k">느와르</td><td><b>간파</b> · 방어력 -15%, 6초</td><td>주 효과보다 먼저 걸림 → 이 반응의 주 효과부터 이득</td></tr>
+    <tr><td class="k">액션</td><td><b>템포</b> · 교대 쿨타임 즉시 초기화</td><td>반응을 터뜨린 순간 1초 쿨이 0이 되고, <b>이 반응은 부착 면역을 남기지 않는다</b> → 바로 다음 분위기를 깔 수 있다</td></tr>
+  </table></div>
+  <h3>장르 쌍과 자막 (15쌍)</h3>
+  <p>자막은 <b>순서와 관계없이</b> 쌍마다 하나다. 효과는 순서에 따라 달라진다.</p>
+  <div class="tw"><table>
+    <tr><th>쌍</th><th>자막</th><th>쌍</th><th>자막</th></tr>
+    <tr><td>SF · 액션</td><td class="k">스페이스 오페라</td><td>SF · 코미디</td><td class="k">스페이스 시트콤 <span class="new">NEW</span></td></tr>
+    <tr><td>SF · 호러</td><td class="k">코즈믹 호러</td><td>SF · 로맨스</td><td class="k">별의 연인 <span class="new">NEW</span></td></tr>
+    <tr><td>호러 · 코미디</td><td class="k">블랙코미디</td><td>SF · 느와르</td><td class="k">테크 느와르 <span class="new">NEW</span></td></tr>
+    <tr><td>느와르 · 로맨스</td><td class="k">팜파탈</td><td>액션 · 코미디</td><td class="k">액션 코미디 <span class="new">NEW</span></td></tr>
+    <tr><td>로맨스 · 코미디</td><td class="k">로맨틱 코미디</td><td>액션 · 호러</td><td class="k">슬래셔 <span class="new">NEW</span></td></tr>
+    <tr><td>로맨스 · 액션</td><td class="k">버디 무비</td><td>액션 · 느와르</td><td class="k">하드보일드 <span class="new">NEW</span></td></tr>
+    <tr><td>느와르 · 호러</td><td class="k">스릴러</td><td>코미디 · 느와르</td><td class="k">케이퍼 <span class="new">NEW</span></td></tr>
+    <tr><td colspan="2"></td><td>호러 · 로맨스</td><td class="k">고딕 로맨스 <span class="new">NEW</span></td></tr>
+  </table></div>
+</section>
+
+<section id="s5">
+  <h2><span class="n">05</span>반응 계산기<span class="en">CALCULATOR</span></h2>
+  <p>분위기와 편집점을 골라 보자. 같은 두 장르라도 순서를 바꾸면 결과가 달라진다.</p>
+  <div class="box">
+    <div class="calc">
+      <div><label id="l1">① 분위기 (먼저 깐 장르)</label><div class="gbtn" id="g1" role="group" aria-labelledby="l1"></div></div>
+      <div><label id="l2">② 편집점 (나중에 터뜨린 장르)</label><div class="gbtn" id="g2" role="group" aria-labelledby="l2"></div></div>
+      <div id="out" aria-live="polite"></div>
+    </div>
+    <p style="margin:10px 0 0"><button id="swap" style="font:inherit;font-size:13px;border:2px solid var(--ink);background:var(--amber);border-radius:20px;padding:2px 14px;cursor:pointer">⇄ 순서 뒤집기</button></p>
+  </div>
+</section>
+
+<section id="s6">
+  <h2><span class="n">06</span>피해 공식<span class="en">DAMAGE</span></h2>
+  <div class="formula">피해 = 공격력 × 배율 × (1 + 피해 증가 합계) × 치명타 × 방어 보정 × 편성 보너스
+
+치명타     = 치명타가 터지면 (1 + 치명타 피해), 아니면 1
+방어 보정  = 1 − 방어력 ÷ (방어력 + 600)          ← NEW
+편성 보너스 = 채널 편성 장르면 1.2, 아니면 1</div>
+  <ul>
+    <li><b>반응 피해</b>도 같은 공식. 공격력은 <b>반응을 터뜨린 캐릭터</b>(편집점 쪽)의 값, 배율은 반응 배율(예: 와이드 숏 160%).</li>
+    <li>반응 전용 스탯은 없다. 반응을 세게 하려면 편집 캐릭터의 공격력, 피해 증가, 치명타를 올리면 된다.</li>
+    <li>기본 치명타 확률 5%, 치명타 피해 50%. <span class="new">NEW</span></li>
+    <li>편성 보너스의 장르 판정은 <b>편집점 장르</b> 기준. <span class="new">NEW</span></li>
+    <li>피해 증가는 모두 <b>더하기</b>(믹스테이프 세트, 클로즈업 버프 등). 서로 다른 칸끼리만 곱해진다.</li>
+  </ul>
+  <h3>계산 예시</h3>
+  <p>80s SF 애니 채널, 거대 로봇 파일럿(공격력 2000, 피해 증가 30%)이 와이드 숏을 터뜨림, 적 방어력 600, 치명타 없음.</p>
+  <div class="formula">2000 × 1.6 × 1.3 × (1 − 600/1200) × 1.2 = 2,496
+
+같은 상황에서 분위기가 느와르(간파, 방어력 −15% → 510)였다면
+방어 보정 = 1 − 510/1110 = 0.541   →   2,701   (+8.2%)</div>
+  <div class="tip"><span class="lab">▶ 숫자로 본 순서의 차이</span>방어력이 높은 적일수록 간파의 가치가 커진다. 방어력 1200인 보스라면 같은 계산에서 +11% 이상. <b>보스전에서는 느와르를 분위기로 쓰는 편성</b>이 강해진다.</div>
+</section>
+
+<section id="s7">
+  <h2><span class="n">07</span>시청률 게이지 수학<span class="en">RATING</span></h2>
+  <div class="tw"><table>
+    <tr><th>획득원</th><th>값</th></tr>
+    <tr><td class="k">최대 / 클라이맥스 1회</td><td><b>300 / 150</b> (최대 2회 저장). 2026.12.02 100 → 150으로 상향</td></tr>
+    <tr><td class="k">반응 1회</td><td>+12</td></tr>
+    <tr><td class="k">첫 방송</td><td>이번 전투에서 처음 쓰는 반응이면 +5. 반응은 <b>순서까지 구분</b>(호러→SF와 SF→호러는 다른 반응) <span class="new">NEW</span></td></tr>
+    <tr><td class="k">웃음 트랙</td><td>코미디 분위기 반응 +15</td></tr>
+    <tr><td class="k">교대 컷인 적중</td><td>+3 (컷인 1회당, 적 수와 무관) <span class="new">NEW</span></td></tr>
+    <tr><td class="k">평타 적중</td><td>+0.5 (초당 최대 +2) <span class="new">NEW</span></td></tr>
+    <tr><td class="k">방송 사고</td><td>최대 HP 20% 이상 한 번에 맞으면 −5 <span class="new">NEW</span></td></tr>
+  </table></div>
+  <h3>질림 규칙</h3>
+  <p>질림은 <b>파티 전체에서 마지막으로 쓴 반응</b>과 비교한다. <span class="new">NEW</span> 직전과 같은 반응(같은 순서)이면 2회째 ×0.5, 3회째부터 ×0.2. 다른 반응이 한 번 끼면 바로 초기화된다. 반응 기본값(+12)과 웃음 트랙(+15) 모두 질림 배율을 받는다. 첫 방송 보너스는 받지 않는다.</p>
+  <h3>두 가지 플레이 비교 (반응 6번)</h3>
+  <div class="tw"><table>
+    <tr><th>방식</th><th>반응 순서</th><th>게이지</th></tr>
+    <tr><td class="k">한 반응만 반복</td><td>호러→SF ×6</td><td>(12+5) + 6 + 2.4×4 = <b>32.6</b></td></tr>
+    <tr><td class="k">두 반응 번갈아</td><td>호러→SF, SF→호러 ×3</td><td>(12+5)×2 + 12×4 = <b>82</b></td></tr>
+    <tr><td class="k">세 장르 순환</td><td>여섯 가지를 한 번씩</td><td>17×6 = <b>102</b> (클라이맥스 150의 약 3분의 2)</td></tr>
+  </table></div>
+  <figure class="fig"><div class="figsc"><svg viewBox="0 0 860 290" role="img" aria-label="반응 6번 동안 쌓이는 시청률 게이지. 같은 반응만 반복하면 질림 때문에 3분의 1밖에 차지 않는다." style="min-width:640px"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1E1B17"/></marker><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#F7F1E3"/><line x1="0" y1="0" x2="0" y2="8" stroke="#6B6256" stroke-width="3"/></pattern></defs><line x1="80" y1="250" x2="720" y2="250" stroke="#d6ccb6"/><text x="70" y="254" text-anchor="end" font-size="11" font-family="Consolas" fill="#6B6256">0</text><line x1="80" y1="200" x2="720" y2="200" stroke="#d6ccb6"/><text x="70" y="204" text-anchor="end" font-size="11" font-family="Consolas" fill="#6B6256">25</text><line x1="80" y1="150" x2="720" y2="150" stroke="#d6ccb6"/><text x="70" y="154" text-anchor="end" font-size="11" font-family="Consolas" fill="#6B6256">50</text><line x1="80" y1="100" x2="720" y2="100" stroke="#d6ccb6"/><text x="70" y="104" text-anchor="end" font-size="11" font-family="Consolas" fill="#6B6256">75</text><line x1="80" y1="50" x2="720" y2="50" stroke="#d6ccb6"/><text x="70" y="54" text-anchor="end" font-size="11" font-family="Consolas" fill="#6B6256">100</text><line x1="80" y1="50" x2="720" y2="50" stroke="#B5392A" stroke-width="2" stroke-dasharray="7 5"/><text x="90" y="42" text-anchor="start" font-size="12" fill="#B5392A" font-weight="800">게이지 100 (클라이맥스의 2/3)</text><text x="90" y="272" text-anchor="middle" font-size="11" fill="#6B6256">반응 1</text><text x="210" y="272" text-anchor="middle" font-size="11" fill="#6B6256">반응 2</text><text x="330" y="272" text-anchor="middle" font-size="11" fill="#6B6256">반응 3</text><text x="450" y="272" text-anchor="middle" font-size="11" fill="#6B6256">반응 4</text><text x="570" y="272" text-anchor="middle" font-size="11" fill="#6B6256">반응 5</text><text x="690" y="272" text-anchor="middle" font-size="11" fill="#6B6256">반응 6</text><polyline points="90,216 210,182 330,148 450,114 570,80 690,46" fill="none" stroke="#2B8A84" stroke-width="3.5"/><circle cx="90" cy="216" r="4.5" fill="#2B8A84" stroke="#fff" stroke-width="1.5"/><circle cx="210" cy="182" r="4.5" fill="#2B8A84" stroke="#fff" stroke-width="1.5"/><circle cx="330" cy="148" r="4.5" fill="#2B8A84" stroke="#fff" stroke-width="1.5"/><circle cx="450" cy="114" r="4.5" fill="#2B8A84" stroke="#fff" stroke-width="1.5"/><circle cx="570" cy="80" r="4.5" fill="#2B8A84" stroke="#fff" stroke-width="1.5"/><circle cx="690" cy="46" r="4.5" fill="#2B8A84" stroke="#fff" stroke-width="1.5"/><text x="702" y="50" font-size="12.5" font-weight="800" fill="#2B8A84">세 장르 순환 102</text><polyline points="90,216 210,182 330,158 450,134 570,110 690,86" fill="none" stroke="#E1602A" stroke-width="3.5"/><circle cx="90" cy="216" r="4.5" fill="#E1602A" stroke="#fff" stroke-width="1.5"/><circle cx="210" cy="182" r="4.5" fill="#E1602A" stroke="#fff" stroke-width="1.5"/><circle cx="330" cy="158" r="4.5" fill="#E1602A" stroke="#fff" stroke-width="1.5"/><circle cx="450" cy="134" r="4.5" fill="#E1602A" stroke="#fff" stroke-width="1.5"/><circle cx="570" cy="110" r="4.5" fill="#E1602A" stroke="#fff" stroke-width="1.5"/><circle cx="690" cy="86" r="4.5" fill="#E1602A" stroke="#fff" stroke-width="1.5"/><text x="702" y="90" font-size="12.5" font-weight="800" fill="#E1602A">두 반응 번갈아 82</text><polyline points="90,216 210,204 330,199.2 450,194.4 570,189.6 690,184.8" fill="none" stroke="#6B6256" stroke-width="3.5"/><circle cx="90" cy="216" r="4.5" fill="#6B6256" stroke="#fff" stroke-width="1.5"/><circle cx="210" cy="204" r="4.5" fill="#6B6256" stroke="#fff" stroke-width="1.5"/><circle cx="330" cy="199.2" r="4.5" fill="#6B6256" stroke="#fff" stroke-width="1.5"/><circle cx="450" cy="194.4" r="4.5" fill="#6B6256" stroke="#fff" stroke-width="1.5"/><circle cx="570" cy="189.6" r="4.5" fill="#6B6256" stroke="#fff" stroke-width="1.5"/><circle cx="690" cy="184.8" r="4.5" fill="#6B6256" stroke="#fff" stroke-width="1.5"/><text x="702" y="188.8" font-size="12.5" font-weight="800" fill="#6B6256">한 반응만 반복 32.6</text></svg></div><figcaption>반응 6번 동안 쌓이는 시청률 게이지. 같은 반응만 반복하면 질림 때문에 3분의 1밖에 차지 않는다.</figcaption></figure>
+  <div class="tip"><span class="lab">▶ 결론</span>같은 반응만 반복하면 게이지가 <b>3분의 1</b> 수준. "다양하게 섞어라"가 시스템의 정답이고, 그래서 릴리가 세 번째 장르를 녹음하는 의미가 크다.</div>
+</section>
+
+<section id="s8">
+  <h2><span class="n">08</span>크레딧 역할<span class="en">CREDITS</span></h2>
+  <div class="tw"><table>
+    <tr><th style="width:70px">역할</th><th>하는 일</th><th>필드 체류</th><th>컷인 <span class="new">NEW</span></th><th>스킬 · 클라이맥스</th></tr>
+    <tr><td class="k">연출</td><td>장르를 넓고 오래 깔기</td><td>3~5초</td><td>80%, 반경 2m</td><td>쿨 6~8초 장판·소환물 / '세트장': 12초 동안 반경 8m 자동 부착</td></tr>
+    <tr><td class="k">편집</td><td>교대해 들어와 터뜨리기</td><td>2~3초</td><td><b>180%, 반경 3m</b></td><td>단발 강타 / '몽타주': 3번 연속 컷, 컷마다 다른 장르 부착 가능</td></tr>
+    <tr><td class="k">주연</td><td>남아서 딜, 마무리</td><td>10~15초</td><td>80%, 반경 2m</td><td>쿨 10~12초 자기 강화 / 가장 강한 대형 피해</td></tr>
+  </table></div>
+  <figure class="fig"><div class="figsc"><svg viewBox="0 0 780 196" role="img" aria-label="크레딧 역할의 정석 흐름. 막대는 필드에 머무는 시간." style="min-width:640px"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1E1B17"/></marker><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#F7F1E3"/><line x1="0" y1="0" x2="0" y2="8" stroke="#6B6256" stroke-width="3"/></pattern></defs><rect x="20" y="14" width="220" height="118" rx="10" fill="#F7F1E3" stroke="#1E1B17" stroke-width="2.5"/><rect x="20" y="14" width="220" height="8" rx="3" fill="#7A4E9A"/><text x="36" y="56" font-size="24" font-weight="900">연출</text><text x="36" y="82" font-size="13" font-weight="800">장르를 깔기</text><text x="36" y="104" font-size="12" fill="#6B6256">예: 사이킥 소녀 · 호러</text><rect x="36" y="146" width="60" height="14" rx="3" fill="#7A4E9A"/><text x="36" y="182" font-size="12" fill="#6B6256">필드 체류 3~5초</text><line x1="246" y1="72" x2="274" y2="72" stroke="#1E1B17" stroke-width="3" marker-end="url(#ah)"/><rect x="280" y="14" width="220" height="118" rx="10" fill="#F7F1E3" stroke="#1E1B17" stroke-width="2.5"/><rect x="280" y="14" width="220" height="8" rx="3" fill="#2B8A84"/><text x="296" y="56" font-size="24" font-weight="900">편집</text><text x="296" y="82" font-size="13" font-weight="800">컷인으로 터뜨리기</text><text x="296" y="104" font-size="12" fill="#6B6256">예: 로봇 파일럿 · SF</text><rect x="296" y="146" width="37.5" height="14" rx="3" fill="#2B8A84"/><text x="296" y="182" font-size="12" fill="#6B6256">필드 체류 2~3초</text><line x1="506" y1="72" x2="534" y2="72" stroke="#1E1B17" stroke-width="3" marker-end="url(#ah)"/><rect x="540" y="14" width="220" height="118" rx="10" fill="#F7F1E3" stroke="#1E1B17" stroke-width="2.5"/><rect x="540" y="14" width="220" height="8" rx="3" fill="#E1602A"/><text x="556" y="56" font-size="24" font-weight="900">주연</text><text x="556" y="82" font-size="13" font-weight="800">남아서 딜 · 마무리</text><text x="556" y="104" font-size="12" fill="#6B6256">예: 릴리(대역) · 액션</text><rect x="556" y="146" width="180" height="14" rx="3" fill="#E1602A"/><text x="556" y="182" font-size="12" fill="#6B6256">필드 체류 10~15초</text></svg></div><figcaption>크레딧 역할의 정석 흐름. 막대는 필드에 머무는 시간.</figcaption></figure>
+  <h3>정석 사이클</h3>
+  <div class="tl">
+    <div><span class="t">연출</span>장판으로 범위에 분위기를 깐다 → 바로 교대</div>
+    <div><span class="t">편집</span>컷인으로 터뜨린다(반응) → 스킬로 한 번 더 → 교대</div>
+    <div><span class="t">주연</span>남아서 딜. 4타 부착으로 다음 분위기를 깔아 둔다 → 연출 스킬 쿨이 돌면 교대</div>
+  </div>
+  <p>주연의 4타 부착은 "다음 사이클의 분위기"가 된다. 그래서 주연의 장르가 다음 반응의 <b>부가 효과</b>를 정한다. 액션 주연이면 템포(교대 쿨 초기화), 느와르 주연이면 간파가 붙는다.</p>
+</section>
+
+<section id="s9">
+  <h2><span class="n">09</span>릴리 운용<span class="en">LILY</span></h2>
+  <figure class="fig side"><img src="images/lily.jpg" alt="릴리 일러스트"><figcaption>릴리 · 공백(BLANK). 손목 프린터로 녹음한 장르의 무기를 출력한다.</figcaption></figure>
+    <ul>
+    <li>릴리는 <b>항상 파티에 있다</b>. 출력 캐릭터는 2명.</li>
+    <li>전투 전 편성에서 장르 하나를 <b>녹음</b>. 전투 중에는 바꿀 수 없다.</li>
+    <li>역할은 <b>대역</b>: 편성에서 연출·편집·주연 중 하나를 고르면 그 역할의 기본 틀을 <b>100% 성능</b>으로 쓴다. 대신 출력 캐릭터의 <b>애드리브</b>(고유 기술, <a href="#s10">10장</a>)는 없다.</li>
+    <li>녹음하지 않으면 공백 → 반응에 끼지 못함. 초보 실수 1순위.</li>
+  </ul>
+  <h3>녹음 선택 3원칙</h3>
+  <div class="tw"><table>
+    <tr><th>원칙</th><th>이유</th></tr>
+    <tr><td class="k">1. 파티에 없는 장르</td><td>동료와 같은 장르면 반응 조합이 2가지뿐. 다른 장르면 6가지 → 질림을 피하고 게이지가 약 3배.</td></tr>
+    <tr><td class="k">2. 빠진 역할을 메우기</td><td>편집이 없으면 릴리가 편집 대역, 연출이 없으면 연출 대역.</td></tr>
+    <tr><td class="k">3. 상황에 맞는 부가 효과</td><td>보스전 → 느와르(간파) 또는 코미디(가위 게이지). 잡몹 → SF(중력장 + 범위).</td></tr>
+  </table></div>
+  <h3>P0 예시 파티</h3>
+  <p>사이킥 소녀(연출·호러) + 거대 로봇 파일럿(편집·SF) + <b>릴리(주연 대역, 액션 녹음)</b>.</p>
+  <ul>
+    <li>쓸 수 있는 반응: 호러→SF, SF→호러, 호러→액션, 액션→호러, SF→액션, 액션→SF (6가지 전부)</li>
+    <li>릴리의 4타(액션)가 분위기로 깔리면 다음 반응에 <b>템포</b>가 붙어 교대가 빨라진다.</li>
+  </ul>
+  <div class="box rd"><b>◀◀ 스포일러 · 릴리에 관한 연출</b> <span style="opacity:.7">— 공개판에서는 잠겨 있습니다 &#128274;</span></div>
+</section>
+
+<section id="s10">
+  <h2><span class="n">10</span>캐릭터 키트<span class="en">KITS · AD-LIB</span></h2>
+  <p>모든 캐릭터는 <b>같은 칸</b>을 채운다: 평타 4연타, 장르 스킬, 교대 컷인, 클라이맥스, 그리고 <b>애드리브</b>. 릴리(대역)는 앞의 네 칸을 역할의 공통 틀대로 100% 성능으로 쓰고, 애드리브만 없다. 2026.12.02 확정, 수치는 프로토 검증 대상.</p>
+  <h3>공통 틀</h3>
+  <div class="tw"><table>
+    <tr><th>칸</th><th>주연</th><th>연출</th><th>편집</th></tr>
+    <tr><td class="k">평타 4연타</td><td>합 260% (약 1.9초)</td><td>합 200%</td><td>합 200%</td></tr>
+    <tr><td class="k">장르 스킬</td><td>자기 강화, 쿨 11초</td><td>장판·소환물 6초, 반경 4m, 2초마다 부착, 쿨 7초</td><td>단발 강타 300%, 반경 3m, 쿨 9초</td></tr>
+    <tr><td class="k">교대 컷인</td><td>80%, 2m</td><td>80%, 2m</td><td><b>180%, 3m</b></td></tr>
+    <tr><td class="k">클라이맥스</td><td>대형 약 1200%</td><td>세트장 12초 (8m 자동 부착) + 300%</td><td>몽타주 3컷 × 220%</td></tr>
+  </table></div>
+  <p>4타 부착의 내부 쿨은 2.5초. ★4는 기본 스탯이 ★5의 약 85%이고 배율은 같다.</p>
+  <div class="box te">
+    <b>애드리브 = 크레딧 규칙 하나를 깨는 고유 기술.</b> 대역은 대본대로, 배우는 애드리브. 릴리에게 없는 이 한 줄이 출력 캐릭터를 뽑는 이유다. 게이지 속도를 지키려고 애드리브는 시청률을 직접 채우지 않는다(코미디 주부만 예외).
+  </div>
+  <h3>릴리 · 대역</h3>
+  <p>무기는 녹음한 장르로 출력. 클라이맥스는 역할별 '임시판': 연출 「가설 세트」 · 편집 「러프 컷」 · 주연 「대역 액션」. 두 줄은 녹음한 장르의 두 줄 그대로.</p>
+  <h3>출력 캐릭터 10명</h3>
+  <div class="tw"><table>
+    <tr><th>캐릭터</th><th>장르 스킬</th><th>교대 컷인</th><th>클라이맥스</th></tr>
+    <tr><td class="k">사이킥 소녀<br><span class="chip">★4 호러 · 연출</span></td><td>「흔들리는 교실」 염력 장판. 평타는 교과서·캔 던지기(원거리 8m)</td><td>공중에서 내려오며 염력 파동</td><td>세트장 「정전」</td></tr>
+    <tr><td class="k">거대 로봇 파일럿<br><span class="chip">★5 SF · 편집</span></td><td>「궤도 포격」 로봇이 원격 포격. 평타는 레이저 권총 4연사</td><td>「착지」 로봇 낙하 강타</td><td>몽타주 「출격」</td></tr>
+    <tr><td class="k">네온 마법소녀<br><span class="chip">★5 액션 · 주연</span></td><td>「B면 재생」 8초: 4타 내부 쿨 2.5→1.5초, 평타 범위 +1m. 평타는 별 지팡이 근접 연타</td><td>별 지팡이 회전 베기</td><td>「변신 엔딩」</td></tr>
+    <tr><td class="k">은막의 스타<br><span class="chip">★5 로맨스 · 편집</span></td><td>「스크린 테스트」 플래시 강타. 평타는 필름 릴 채찍(4m)</td><td>「클로즈업 등장」</td><td>몽타주 「명장면 모음」</td></tr>
+    <tr><td class="k">흑백 필름의 탐정<br><span class="chip">★5 느와르 · 주연</span></td><td>「잠복」 10초: 치명타 확률 +25%, HP 30% 이하 적에게 피해 +20%. 평타는 리볼버 3발 + 4타 플래시</td><td>모자를 눌러쓰며 사격</td><td>「사건 종결」 단일 대형</td></tr>
+    <tr><td class="k">완벽한 주부<br><span class="chip">★4 코미디 · 연출</span></td><td>「자동 청소기」 소환물. 평타는 프라이팬</td><td>앞치마 등장</td><td>세트장 「거실」</td></tr>
+    <tr><td class="k">우유 배달 소년<br><span class="chip">★4 액션 · 연출</span></td><td>「배달 경로」 우유병 장판. 평타는 우유병 던지기</td><td>자전거 점프 착지</td><td>세트장 「아침 배달」</td></tr>
+    <tr><td class="k">고참 형사<br><span class="chip">★4 느와르 · 연출</span></td><td>「잠복 차량」 서치라이트 소환물. 평타는 경찰봉</td><td>수갑 던지기</td><td>세트장 「취조실」</td></tr>
+    <tr><td class="k">다이너 웨이트리스<br><span class="chip">★4 코미디 · 편집</span></td><td>「주문 왔어요」 파이 투척 강타. 평타는 쟁반</td><td>「슬라이딩」 직선 6m</td><td>몽타주 「러시 아워」</td></tr>
+    <tr><td class="k">해커 소년<br><span class="chip">★4 SF · 편집</span></td><td>「업로드」 글리치 강타. 평타는 플로피 디스크 투척</td><td>「접속」 화면 글리치</td><td>몽타주 「시스템 장악」</td></tr>
+  </table></div>
+  <h3>애드리브 10종</h3>
+  <div class="tw"><table>
+    <tr><th>캐릭터</th><th>애드리브</th><th>깨는 규칙</th><th>세부</th></tr>
+    <tr><td class="k">사이킥 소녀</td><td><b>떠도는 장판</b></td><td>장판은 고정</td><td>장판이 필드 캐릭터를 초속 2m로 따라간다</td></tr>
+    <tr><td class="k">로봇 파일럿</td><td><b>로봇 대기</b></td><td>편집은 컷인 한 번</td><td>컷인 뒤 로봇 3초 대기. 그 안에 교대하면 <b>교대 1초 뒤</b> 재착지 120%(3m, SF 부착). 다음 사람이 깔았으면 로봇이 터뜨리고, 터뜨렸으면 면역이 끝나는 순간 SF를 다시 깐다</td></tr>
+    <tr><td class="k">네온 마법소녀</td><td><b>주제가</b></td><td>질린 반응은 가치가 낮다</td><td>필드 체류 중 파티 반응마다 1소절(최대 4). 소절당 공격력 +6%, 4소절이면 클라이맥스 +40%. 질린 반응도 소절은 그대로. 교대·클라이맥스 시 소멸</td></tr>
+    <tr><td class="k">은막의 스타</td><td><b>단체 커튼콜</b></td><td>클로즈업 버프는 다음 교대 1명</td><td>스타가 터뜨린 클로즈업 버프는 파티 전원, 8→12초</td></tr>
+    <tr><td class="k">탐정</td><td><b>흑백 화면</b></td><td>부가 효과는 그 장르 것만</td><td>필드 체류 중 반경 6m 흑백. 그 안의 모든 반응에 간파(방어 −15%, 6초) 추가</td></tr>
+    <tr><td class="k">완벽한 주부</td><td><b>녹화 방청</b></td><td>반복하면 질림</td><td>주부가 깐 코미디 분위기 반응은 질림 없음(+12, +15 모두). 첫 방송 +5는 한 번만</td></tr>
+    <tr><td class="k">우유 배달 소년</td><td><b>빈 병 회수</b></td><td>장판 6초 고정</td><td>장판 안 반응마다 지속 +1초(최대 10초)</td></tr>
+    <tr><td class="k">고참 형사</td><td><b>끈질긴 추적</b></td><td>간파 6초, 중첩 없음</td><td>형사의 느와르로 생긴 간파는 10초, 2중첩(최대 −30%)</td></tr>
+    <tr><td class="k">웨이트리스</td><td><b>리필</b></td><td>회피는 공격이 아님</td><td>필드 회피 시 미니 슬라이딩 90%(폭 2m, 코미디 부착). 내부 쿨 3초</td></tr>
+    <tr><td class="k">해커 소년</td><td><b>바이러스</b></td><td>분위기는 적마다 따로</td><td>해커가 반응을 터뜨리면 1초 뒤 그 분위기가 반경 5m의 분위기 없는 적(최대 4)에게 복사</td></tr>
+  </table></div>
+  <h3>두 줄 카드</h3>
+  <div class="tw"><table>
+    <tr><th>캐릭터</th><th>깔면</th><th>터뜨리면</th></tr>
+    <tr><td class="k">릴리</td><td>녹음한 장르로 깐다</td><td>녹음한 장르로 터뜨린다</td></tr>
+    <tr><td class="k">사이킥 소녀</td><td>따라다니는 장판으로 넓게 호러(감속)</td><td>컷인으로 롱테이크(6초 도트)</td></tr>
+    <tr><td class="k">로봇 파일럿</td><td>포격과 재착지로 SF(끌어당김)</td><td>착지로 범위 폭발, 교대 뒤 한 번 더</td></tr>
+    <tr><td class="k">네온 마법소녀</td><td>4타로 액션(교대 쿨 초기화)</td><td>4타로 돌진 연타, 반응마다 주제가</td></tr>
+    <tr><td class="k">은막의 스타</td><td>플래시로 로맨스(보호막)</td><td>클로즈업 등장: 회복 + 파티 전원 공격력</td></tr>
+    <tr><td class="k">탐정</td><td>4타 플래시로 느와르(방어 감소)</td><td>약한 적을 스포트라이트로 처형</td></tr>
+    <tr><td class="k">완벽한 주부</td><td>청소기로 코미디(시청률), 질리지 않음</td><td>컷인으로 슬랩스틱(혼란)</td></tr>
+    <tr><td class="k">우유 배달 소년</td><td>우유병 장판으로 액션(템포), 반응마다 길어짐</td><td>착지 컷인으로 퀵 컷</td></tr>
+    <tr><td class="k">고참 형사</td><td>서치라이트로 느와르, 방어 감소 2중첩</td><td>수갑 컷인으로 스포트라이트</td></tr>
+    <tr><td class="k">웨이트리스</td><td>회피 슬라이딩으로 코미디</td><td>슬라이딩 컷인으로 슬랩스틱</td></tr>
+    <tr><td class="k">해커 소년</td><td>분위기를 무리 전체로 퍼뜨림</td><td>접속 컷인으로 범위 폭발</td></tr>
+  </table></div>
+  <div class="tip"><span class="lab">▶ 고수 메모</span>P0 회전(11장)에서 릴리 대신 <b>네온 마법소녀</b>를 주연으로 쓰면, 장판 때문에 생기던 <b>질린 반응</b>이 주제가 소절로 바뀌어 손해가 아니게 된다. 로봇 파일럿 다음에 누구를 넣느냐에 따라 재착지가 "터뜨리기"도 "다시 깔기"도 된다.</div>
+</section>
+
+<section id="s11">
+  <h2><span class="n">11</span>회전과 테크닉<span class="en">ROTATION &amp; TECH</span></h2>
+  <h3>P0 파티 기본 회전 (약 12초)</h3>
+  <p>전제: 사이킥 소녀의 장판은 6초 지속, 2초마다 호러 부착.</p>
+  <div class="tl">
+    <div><span class="t">0.0s</span>사이킥 소녀 장르 스킬 → 염력 장판. 적 무리에 <b>호러 분위기</b></div>
+    <div><span class="t">0.8s</span>로봇 파일럿으로 교대. 컷인(SF)이 편집점 → <b>호러→SF</b>: 와이드 숏 + 오싹함 (코즈믹 호러). 게이지 +12 +5 +3</div>
+    <div><span class="t">2.0s</span>면역이 끝난 적에게 장판이 다시 호러를 깖. 릴리로 교대 → 컷인(액션) → <b>호러→액션</b>: 퀵 컷 + 오싹함 (슬래셔). 게이지 +12 +5 +3</div>
+    <div><span class="t">2~6s</span>장판이 남아 있는 동안 릴리 4타(액션)는 호러→액션을 또 터뜨린다 → <b>질림</b>(×0.5, ×0.2). 딜은 들어가지만 게이지는 거의 안 참</div>
+    <div><span class="t">6~11s</span>장판이 끝난 뒤 릴리 4타로 <b>액션 분위기</b>를 깔아 둠</div>
+    <div><span class="t">11.0s</span>사이킥 소녀로 교대. 컷인(호러) → <b>액션→호러</b>: 롱테이크 + <b>템포</b>. 교대 쿨 초기화, 면역 없음</div>
+    <div><span class="t">11.2s</span>바로 장르 스킬로 새 장판 → 면역이 없으니 즉시 호러 분위기 → 0.8초 뒤 로봇 교대로 다음 사이클</div>
+  </div>
+  <figure class="fig"><div class="figsc"><svg viewBox="0 0 780 270" role="img" aria-label="P0 예시 파티의 첫 사이클(초 단위). 서로 다른 반응 3개로 질림을 피하고, 템포 반응으로 다음 사이클을 바로 연다." style="min-width:700px"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1E1B17"/></marker><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#F7F1E3"/><line x1="0" y1="0" x2="0" y2="8" stroke="#6B6256" stroke-width="3"/></pattern></defs><line x1="100" y1="20" x2="100" y2="246" stroke="#e0d6c0"/><text x="100" y="262" text-anchor="middle" font-size="11" font-family="Consolas" fill="#6B6256">0</text><line x1="150" y1="20" x2="150" y2="246" stroke="#e0d6c0"/><text x="150" y="262" text-anchor="middle" font-size="11" font-family="Consolas" fill="#6B6256">1</text><line x1="200" y1="20" x2="200" y2="246" stroke="#e0d6c0"/><text x="200" y="262" text-anchor="middle" font-size="11" font-family="Consolas" fill="#6B6256">2</text><line x1="250" y1="20" x2="250" y2="246" stroke="#e0d6c0"/><text x="250" y="262" text-anchor="middle" font-size="11" font-family="Consolas" fill="#6B6256">3</text><line x1="300" y1="20" x2="300" y2="246" stroke="#e0d6c0"/><text x="300" y="262" text-anchor="middle" font-size="11" font-family="Consolas" fill="#6B6256">4</text><line x1="350" y1="20" x2="350" y2="246" stroke="#e0d6c0"/><text x="350" y="262" text-anchor="middle" font-size="11" font-family="Consolas" fill="#6B6256">5</text><line x1="400" y1="20" x2="400" y2="246" stroke="#e0d6c0"/><text x="400" y="262" text-anchor="middle" font-size="11" font-family="Consolas" fill="#6B6256">6</text><line x1="450" y1="20" x2="450" y2="246" stroke="#e0d6c0"/><text x="450" y="262" text-anchor="middle" font-size="11" font-family="Consolas" fill="#6B6256">7</text><line x1="500" y1="20" x2="500" y2="246" stroke="#e0d6c0"/><text x="500" y="262" text-anchor="middle" font-size="11" font-family="Consolas" fill="#6B6256">8</text><line x1="550" y1="20" x2="550" y2="246" stroke="#e0d6c0"/><text x="550" y="262" text-anchor="middle" font-size="11" font-family="Consolas" fill="#6B6256">9</text><line x1="600" y1="20" x2="600" y2="246" stroke="#e0d6c0"/><text x="600" y="262" text-anchor="middle" font-size="11" font-family="Consolas" fill="#6B6256">10</text><line x1="650" y1="20" x2="650" y2="246" stroke="#e0d6c0"/><text x="650" y="262" text-anchor="middle" font-size="11" font-family="Consolas" fill="#6B6256">11</text><line x1="700" y1="20" x2="700" y2="246" stroke="#e0d6c0"/><text x="700" y="262" text-anchor="middle" font-size="11" font-family="Consolas" fill="#6B6256">12</text><line x1="750" y1="20" x2="750" y2="246" stroke="#e0d6c0"/><text x="750" y="262" text-anchor="middle" font-size="11" font-family="Consolas" fill="#6B6256">13</text><text x="14" y="48" font-size="12" font-weight="800">필드</text><text x="14" y="98" font-size="12" font-weight="800">장판</text><text x="14" y="146" font-size="12" font-weight="800">반응</text><text x="14" y="214" font-size="12" font-weight="800">게이지</text><rect x="100" y="30" width="40.0" height="28" fill="#7A4E9A" stroke="#1E1B17"/><rect x="140.0" y="30" width="60.0" height="28" fill="#2B8A84" stroke="#1E1B17"/><text x="170.0" y="49" text-anchor="middle" font-size="11.5" fill="#fff" font-weight="800">로봇</text><rect x="200.0" y="30" width="450.0" height="28" fill="#E1602A" stroke="#1E1B17"/><text x="425.0" y="49" text-anchor="middle" font-size="11.5" fill="#fff" font-weight="800">릴리 · 주연 대역 (액션)</text><rect x="650" y="30" width="40.0" height="28" fill="#7A4E9A" stroke="#1E1B17"/><rect x="690.0" y="30" width="60.0" height="28" fill="#2B8A84" stroke="#1E1B17"/><text x="720.0" y="49" text-anchor="middle" font-size="11.5" fill="#fff" font-weight="800">로봇</text><text x="120.0" y="24" text-anchor="middle" font-size="10" fill="#6B6256">사이킥</text><text x="670.0" y="24" text-anchor="middle" font-size="10" fill="#6B6256">사이킥</text><rect x="100" y="82" width="300" height="22" rx="4" fill="#7A4E9A" opacity=".45" stroke="#7A4E9A"/><rect x="660.0" y="82" width="90.0" height="22" rx="4" fill="#7A4E9A" opacity=".45" stroke="#7A4E9A"/><text x="250" y="98" text-anchor="middle" font-size="11" fill="#1E1B17">염력 장판 6초 (2초마다 호러)</text><circle cx="140.0" cy="140" r="9" fill="#2B8A84" stroke="#1E1B17" stroke-width="2"/><text x="140.0" y="168" text-anchor="middle" font-size="11" font-weight="800" fill="#1E1B17">호러→SF</text><circle cx="200.0" cy="140" r="9" fill="#E1602A" stroke="#1E1B17" stroke-width="2"/><text x="200.0" y="124" text-anchor="middle" font-size="11" font-weight="800" fill="#1E1B17">호러→액션</text><circle cx="315.0" cy="140" r="6" fill="#9a917f" stroke="#1E1B17" stroke-width="2"/><text x="315.0" y="168" text-anchor="middle" font-size="11" font-weight="800" fill="#1E1B17">질림</text><circle cx="650.0" cy="140" r="9" fill="#7A4E9A" stroke="#1E1B17" stroke-width="2"/><text x="650.0" y="168" text-anchor="middle" font-size="11" font-weight="800" fill="#1E1B17">액션→호러 · 템포</text><circle cx="700.0" cy="140" r="9" fill="#2B8A84" stroke="#1E1B17" stroke-width="2"/><text x="700.0" y="124" text-anchor="middle" font-size="11" font-weight="800" fill="#1E1B17">호러→SF</text><rect x="100" y="190" width="650" height="50" fill="#fff" stroke="#d6ccb6"/><polyline points="100,240.0 140.0,230.0 200.0,220.0 315.0,217.0 400,216.0 650,212.5 650.0,202.5 700.0,195.0 750,194.0" fill="none" stroke="#EFA52E" stroke-width="3"/><text x="746" y="188.0" text-anchor="end" font-size="11" fill="#B5392A" font-weight="800">약 90</text></svg></div><figcaption>P0 예시 파티의 첫 사이클(초 단위). 서로 다른 반응 3개로 질림을 피하고, 템포 반응으로 다음 사이클을 바로 연다.</figcaption></figure>
+  <p>한 사이클에 서로 다른 반응 3개. 첫 사이클 게이지 약 70, 이후 사이클 약 55(평타 포함) → 클라이맥스 비용이 100이던 때는 <b>약 25초에 1회</b>로 목표(40초)보다 빨랐다. 그래서 <b>비용을 150으로 올렸다</b>(2026.12.02). 지금은 이론상 약 33초, 회피·이동을 더한 실전 약 40초에 1회.</p>
+  <div class="tip"><span class="lab">▶ 교훈</span>장판이 오래 남아 있으면 주연의 평타가 같은 반응을 반복해 <b>질림</b>이 온다. 고수는 장판이 끝나는 타이밍에 맞춰 주연의 분위기 깔기를 시작한다.</div>
+  <h3>테크닉</h3>
+  <div class="tw"><table>
+    <tr><th style="width:150px">이름</th><th>방법</th><th>효과</th></tr>
+    <tr><td class="k">템포 연쇄</td><td>액션 분위기를 깔아 두고 다른 장르로 터뜨림</td><td>교대 쿨 초기화 + 면역 없음 → 다음 분위기를 즉시 깔고 바로 다음 컷인. 편집 두 명 파티의 핵심</td></tr>
+    <tr><td class="k">모으고 지지기</td><td>SF 분위기 → 호러 편집점</td><td>중력장으로 모은 뒤 범위 대상 전원에 6초 도트. 잡몹 처리 최강</td></tr>
+    <tr><td class="k">간파 저격</td><td>느와르 분위기 → 아무 편집점</td><td>방어력 −15%가 주 효과보다 먼저 걸림. 보스 딜의 기본</td></tr>
+    <tr><td class="k">처형 마감</td><td>HP 30% 이하 적 → 느와르 편집점</td><td>스포트라이트 ×1.5 = 390%. 엘리트 마무리</td></tr>
+    <tr><td class="k">웃음 충전</td><td>코미디 분위기 반응을 사이클에 하나 끼우기</td><td>반응 1회에 게이지 +27~32. 클라이맥스 회전 가속</td></tr>
+    <tr><td class="k">저스트 부착</td><td>저스트 회피 직후 평타</td><td>4타가 아니어도, 내부 쿨 중이어도 부착 → 공짜 분위기</td></tr>
+    <tr><td class="k">면역 피하기</td><td>반응 직후 1초는 부착 금지</td><td>이 1초에 컷인을 넣으면 장르가 버려진다(피해는 들어감). 템포 반응만 예외라서 "터지면 바로 교대"는 액션 분위기일 때만 정답</td></tr>
+  </table></div>
+</section>
+
+<section id="s12">
+  <h2><span class="n">12</span>보스: 가위질<span class="en">BOSS · CUT</span></h2>
+  <ul>
+    <li>보스 HP 바 위 <b>콘티</b>에 다음 패턴 3~4개가 필름처럼 보인다.</li>
+    <li>보스에겐 제어가 통하지 않는다. 대신 <b>가위 게이지</b>(2칸)가 찬다: 코미디 편집점 1칸, 액션 편집점 0.5칸.</li>
+    <li>2칸이 차면 <b>바로 다음 패턴이 자동으로 잘린다</b>. 보스는 1.5초 멈칫(점프 컷) 후 그다음 패턴으로.</li>
+    <li>다음 패턴이 <b>하이라이트</b>(필살)면 잘리지 않고 <b>약화</b>: 피해 −50%, 범위 축소.</li>
+    <li>페이즈당 최대 2회. 페이즈가 바뀌면 횟수와 게이지가 초기화 <span class="new">NEW</span>.</li>
+    <li>보스의 다른 효과: 분위기 지속·디버프는 그대로, 오싹함(감속)은 50% 효율 <span class="new">NEW</span>.</li>
+  </ul>
+  <figure class="fig"><div class="figsc"><svg viewBox="0 0 780 224" role="img" aria-label="보스 가위질. 콘티의 다음 패턴이 잘려 나가고, 필살 패턴은 검은 띠가 덮이며 약해진다." style="min-width:640px"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1E1B17"/></marker><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#F7F1E3"/><line x1="0" y1="0" x2="0" y2="8" stroke="#6B6256" stroke-width="3"/></pattern></defs><text x="40" y="26" font-size="13" font-weight="800">콘티 · 보스가 다음에 쓸 패턴</text><rect x="30" y="36" width="720" height="128" fill="#191714" rx="4"/><rect x="44" y="42" width="14" height="9" rx="2" fill="#F7F1E3"/><rect x="44" y="149" width="14" height="9" rx="2" fill="#F7F1E3"/><rect x="72" y="42" width="14" height="9" rx="2" fill="#F7F1E3"/><rect x="72" y="149" width="14" height="9" rx="2" fill="#F7F1E3"/><rect x="100" y="42" width="14" height="9" rx="2" fill="#F7F1E3"/><rect x="100" y="149" width="14" height="9" rx="2" fill="#F7F1E3"/><rect x="128" y="42" width="14" height="9" rx="2" fill="#F7F1E3"/><rect x="128" y="149" width="14" height="9" rx="2" fill="#F7F1E3"/><rect x="156" y="42" width="14" height="9" rx="2" fill="#F7F1E3"/><rect x="156" y="149" width="14" height="9" rx="2" fill="#F7F1E3"/><rect x="184" y="42" width="14" height="9" rx="2" fill="#F7F1E3"/><rect x="184" y="149" width="14" height="9" rx="2" fill="#F7F1E3"/><rect x="212" y="42" width="14" height="9" rx="2" fill="#F7F1E3"/><rect x="212" y="149" width="14" height="9" rx="2" fill="#F7F1E3"/><rect x="240" y="42" width="14" height="9" rx="2" fill="#F7F1E3"/><rect x="240" y="149" width="14" height="9" rx="2" fill="#F7F1E3"/><rect x="268" y="42" width="14" height="9" rx="2" fill="#F7F1E3"/><rect x="268" y="149" width="14" height="9" rx="2" fill="#F7F1E3"/><rect x="296" y="42" width="14" height="9" rx="2" fill="#F7F1E3"/><rect x="296" y="149" width="14" height="9" rx="2" fill="#F7F1E3"/><rect x="324" y="42" width="14" height="9" rx="2" fill="#F7F1E3"/><rect x="324" y="149" width="14" height="9" rx="2" fill="#F7F1E3"/><rect x="352" y="42" width="14" height="9" rx="2" fill="#F7F1E3"/><rect x="352" y="149" width="14" height="9" rx="2" fill="#F7F1E3"/><rect x="380" y="42" width="14" height="9" rx="2" fill="#F7F1E3"/><rect x="380" y="149" width="14" height="9" rx="2" fill="#F7F1E3"/><rect x="408" y="42" width="14" height="9" rx="2" fill="#F7F1E3"/><rect x="408" y="149" width="14" height="9" rx="2" fill="#F7F1E3"/><rect x="436" y="42" width="14" height="9" rx="2" fill="#F7F1E3"/><rect x="436" y="149" width="14" height="9" rx="2" fill="#F7F1E3"/><rect x="464" y="42" width="14" height="9" rx="2" fill="#F7F1E3"/><rect x="464" y="149" width="14" height="9" rx="2" fill="#F7F1E3"/><rect x="492" y="42" width="14" height="9" rx="2" fill="#F7F1E3"/><rect x="492" y="149" width="14" height="9" rx="2" fill="#F7F1E3"/><rect x="520" y="42" width="14" height="9" rx="2" fill="#F7F1E3"/><rect x="520" y="149" width="14" height="9" rx="2" fill="#F7F1E3"/><rect x="548" y="42" width="14" height="9" rx="2" fill="#F7F1E3"/><rect x="548" y="149" width="14" height="9" rx="2" fill="#F7F1E3"/><rect x="576" y="42" width="14" height="9" rx="2" fill="#F7F1E3"/><rect x="576" y="149" width="14" height="9" rx="2" fill="#F7F1E3"/><rect x="604" y="42" width="14" height="9" rx="2" fill="#F7F1E3"/><rect x="604" y="149" width="14" height="9" rx="2" fill="#F7F1E3"/><rect x="632" y="42" width="14" height="9" rx="2" fill="#F7F1E3"/><rect x="632" y="149" width="14" height="9" rx="2" fill="#F7F1E3"/><rect x="660" y="42" width="14" height="9" rx="2" fill="#F7F1E3"/><rect x="660" y="149" width="14" height="9" rx="2" fill="#F7F1E3"/><rect x="688" y="42" width="14" height="9" rx="2" fill="#F7F1E3"/><rect x="688" y="149" width="14" height="9" rx="2" fill="#F7F1E3"/><rect x="716" y="42" width="14" height="9" rx="2" fill="#F7F1E3"/><rect x="716" y="149" width="14" height="9" rx="2" fill="#F7F1E3"/><rect x="48" y="58" width="160" height="84" fill="#3a5a56" stroke="#F7F1E3" stroke-width="1.5"/><text x="128" y="105" text-anchor="middle" font-size="15" fill="#fff" font-weight="800">돌진</text><rect x="224" y="58" width="160" height="84" fill="#3a5a56" stroke="#F7F1E3" stroke-width="1.5"/><text x="304" y="105" text-anchor="middle" font-size="15" fill="#fff" font-weight="800">꽃가루 장판</text><rect x="400" y="58" width="160" height="84" fill="#5a3a3a" stroke="#F7F1E3" stroke-width="1.5"/><text x="480" y="105" text-anchor="middle" font-size="15" fill="#fff" font-weight="800">★ 날개 폭풍</text><rect x="576" y="58" width="160" height="84" fill="#3a5a56" stroke="#F7F1E3" stroke-width="1.5"/><text x="656" y="105" text-anchor="middle" font-size="15" fill="#fff" font-weight="800">꼬리치기</text><line x1="216" y1="30" x2="216" y2="172" stroke="#B5392A" stroke-width="3" stroke-dasharray="7 5"/><text x="216" y="24" text-anchor="middle" font-size="20">✂</text><rect x="48" y="58" width="160" height="84" fill="#191714" opacity=".55"/><text x="128" y="132" text-anchor="middle" font-size="13" fill="#EFA52E" font-weight="900">CUT! 건너뜀</text><rect x="400" y="88" width="160" height="26" fill="#000"/><text x="480" y="106" text-anchor="middle" font-size="12" fill="#fff" font-weight="800">심의 삭제 · 약화</text><text x="40" y="200" font-size="13" font-weight="800">가위 게이지</text><rect x="140" y="184" width="60" height="24" rx="4" fill="#EFA52E" stroke="#1E1B17" stroke-width="2"/><text x="170" y="201" text-anchor="middle" font-size="11" font-weight="800">코미디 1칸</text><rect x="206" y="184" width="60" height="24" rx="4" fill="#F7F1E3" stroke="#1E1B17" stroke-width="2"/><rect x="206" y="184" width="30" height="24" rx="4" fill="#E1602A"/><text x="236" y="201" text-anchor="middle" font-size="11" font-weight="800">액션 0.5</text><text x="284" y="201" font-size="12" fill="#6B6256">2칸이 차면 바로 다음 패턴이 자동으로 잘림 · 필살(★)은 잘리지 않고 약화 · 페이즈당 2회</text></svg></div><figcaption>보스 가위질. 콘티의 다음 패턴이 잘려 나가고, 필살 패턴은 검은 띠가 덮이며 약해진다.</figcaption></figure>
+  <h3>가위질 운영</h3>
+  <div class="tip"><span class="lab">▶ 1.5칸 대기</span>게이지는 차는 순간 자동으로 쓰인다. 콘티에 하이라이트가 2칸 뒤에 보이면, 게이지를 <b>1.5칸에서 멈추고</b> 하이라이트가 바로 다음 차례가 될 때 마지막 0.5칸(액션 편집점)을 넣는다. 약화를 노리는 게 아니라면 반대로 <b>위험한 일반 패턴</b>(돌진, 장판)을 노려 자른다.</div>
+  <p>그래서 보스전 편성에는 코미디나 액션 편집점을 낼 수 있는 캐릭터가 최소 한 명 필요하다. 없다면 릴리가 코미디나 액션을 녹음하면 된다.</p>
+</section>
+
+<section id="s13">
+  <h2><span class="n">13</span>노이즈 공략<span class="en">NOISE</span></h2>
+  <div class="tw"><table>
+    <tr><th>노이즈</th><th>채널</th><th>기믹</th><th>대응</th><th>추천 장르</th></tr>
+    <tr><td class="k">방청객</td><td>50s</td><td>'APPLAUSE' 사인이 켜지면 공격력 +30%</td><td>사인을 공격해 끈다(사인 HP는 낮음)</td><td>SF 범위로 사인과 적을 함께</td></tr>
+    <tr><td class="k">대본 몹</td><td>50s</td><td>분필 동선 마크로만 이동</td><td>길목에 장판을 미리 깐다</td><td>연출 캐릭터 누구든</td></tr>
+    <tr><td class="k">광고 시간</td><td>50s 엘리트</td><td>HP 50%에서 5초 무적 + 마스코트 졸개</td><td>졸개 1마리당 광고 1초 단축</td><td>SF·호러 범위</td></tr>
+    <tr><td class="k">작화 붕괴</td><td>80s</td><td>잔상이 먼저 뜨고 순간이동</td><td>잔상 자리에 미리 공격. 중력장에 걸리면 순간이동 취소</td><td>SF 분위기</td></tr>
+    <tr><td class="k">변신 장면</td><td>80s</td><td>HP 40%에서 3초 무적 변신 후 강화</td><td>변신 중에도 장르는 붙는다 → 변신이 끝나는 순간 편집점을 넣으면 강화 취소</td><td>편집 캐릭터의 컷인 타이밍</td></tr>
+    <tr><td class="k">기술명 외치기</td><td>80s 엘리트</td><td>자막 1.5초 뒤 큰 공격</td><td>자막을 보고 저스트 회피 → 공짜 부착</td><td>아무거나</td></tr>
+  </table></div>
+  <h3>현실 필드 에데니언</h3>
+  <figure class="fig side"><img src="images/edenian.jpg" alt="에데니언 설정화" style="object-position:center"><figcaption>에데니언. 귀엽지만 인간을 보면 덤빈다.</figcaption></figure>
+    <div class="tw"><table>
+    <tr><th>종류</th><th>특징</th><th>대응</th></tr>
+    <tr><td class="k">정찰형 (사슴)</td><td>빠르고 약함. 무리를 부름</td><td>부르기 전에 SF 범위로 정리</td></tr>
+    <tr><td class="k">사냥형 (강아지)</td><td>꼬리로 붙잡아 <b>교대 봉쇄</b></td><td>붙잡히기 전에 회피. 잡히면 현재 캐릭터로 버텨야 함 → 주연이 필드에 있을 때가 안전</td></tr>
+    <tr><td class="k">보스형 (나방)</td><td>날개 가루로 <b>부착된 장르를 지움</b></td><td>가루 패턴 직후에 분위기를 깔고 바로 터뜨리기. 오래 깔아 두는 전략이 안 통함</td></tr>
+  </table></div>
+</section>
+
+<section id="s14">
+  <h2><span class="n">14</span>사망 · 다시보기 · 챌린지<span class="en">META</span></h2>
+  <ul>
+    <li><b>재출력</b>: HP 0 → '출력 오류'로 이탈. 던전 안에서는 부활 불가, 세이브 포인트에서 무료 재출력. 전원 이탈 = "방송 중단", 체크포인트부터.</li>
+    <li>한 명이 빠지면 파티 장르가 줄어 <b>질림이 빨라진다</b>. 생존이 곧 딜이다.</li>
+    <li><b>다시보기</b>: 클리어한 노이즈 구역·로케이션·재료 던전은 전투 없이 보상. 전력은 똑같이 쓴다. 스토리, 주간 보스, 시청률 챌린지는 불가.</li>
+  </ul>
+  <h3>시청률 챌린지 점수 <span class="new">NEW</span></h3>
+  <div class="formula">점수 = 클리어 시간 점수 + 서로 다른 반응 수 × 300 + 최고 시청률(게이지 최고점) × 10</div>
+  <p>"반응 횟수"가 아니라 <b>서로 다른 반응 수</b>를 세서, 한 반응만 반복하는 편성이 상위권에 못 오르게 했다. 순서까지 구분하므로 최대 30종(15쌍 × 2).</p>
+</section>
+
+<section id="s15">
+  <h2><span class="n">15</span>새로 정한 세부값<span class="en">NEW VALUES</span></h2>
+  <p>이 문서에서 처음 정한 값입니다. <b>2026.12.02 확정</b>, 설정집 4-2-4 「세부 규칙」으로 옮겼습니다.</p>
+  <div class="tw"><table>
+    <tr><th>분류</th><th>값</th></tr>
+    <tr><td class="k">조작</td><td>회피 무적 0.3초 · 스태미나 100 / 회피 25 / 초당 30 회복 · 저스트 회피 판정 0.15초 · 반격 강화 +50%(저스트 +100%, 부착 보장) · 컷인 무적 0.4초 · 클라이맥스 중 시간 정지</td></tr>
+    <tr><td class="k">부착</td><td>장르 스킬·컷인 내부 쿨 없음 · 장판/소환물 지속 6초, 부착 간격 2초 · 같은 장르 재부착 = 지속 갱신 · <b>템포 반응은 부착 면역 없음</b> (설정집의 템포 효과에 추가)</td></tr>
+    <tr><td class="k">반응</td><td>처리 순서: 부가 효과 → 주 효과 · 슬랩스틱 반경 4m, 엘리트 지속 절반 · 롱테이크 1초 틱, 스냅샷, 중첩 X · 클로즈업 회복은 터뜨린 캐릭터 최대 HP 기준 · 퀵 컷 경로 폭 2m · 설렘 보호막 10초, 비중첩 · 중력장 반경 6m</td></tr>
+    <tr><td class="k">자막</td><td>새 8쌍: 스페이스 시트콤 · 별의 연인 · 테크 느와르 · 액션 코미디 · 슬래셔 · 하드보일드 · 케이퍼 · 고딕 로맨스</td></tr>
+    <tr><td class="k">피해</td><td>방어 보정 = 1 − 방어력 ÷ (방어력 + 600) · 기본 치명타 5% / 50% · 편성 보너스는 편집점 장르 기준</td></tr>
+    <tr><td class="k">시청률</td><td>첫 방송은 순서까지 구분 · 컷인 +3은 1회당 · 평타 초당 최대 +2 · 방송 사고 = 최대 HP 20% 이상 피격 · 질림은 파티 전체의 직전 반응과 비교</td></tr>
+    <tr><td class="k">역할</td><td>컷인 배율: 연출·주연 80%(2m), 편집 180%(3m) · 세트장 12초 8m · 몽타주 3연속 컷 · 릴리는 편성에서 대역 역할을 고름(성능 100%, 고유 기술 없음은 확정)</td></tr>
+    <tr><td class="k">보스</td><td>페이즈 전환 시 가위 게이지·횟수 초기화 · 보스에게 감속 50% 효율</td></tr>
+    <tr><td class="k">챌린지</td><td>점수 = 시간 + 서로 다른 반응 수 × 300 + 최고 시청률 × 10</td></tr>
+  </table></div>
+</section>
+</main>
+</div>
+
+<script>
+var G=['코미디','호러','로맨스','SF','느와르','액션'];
+var MAIN={'코미디':['슬랩스틱','제어','주변 적 혼란 2.5초. 혼란한 적끼리 서로 공격 (보스: 가위 게이지 1칸)'],
+'호러':['롱테이크','지속','6초 동안 도트 피해 합계 200%'],
+'로맨스':['클로즈업','지원','파티 HP 12% 회복 + 다음 교대 캐릭터 공격력 +15%, 8초'],
+'SF':['와이드 숏','범위','반경 5m 폭발 160%'],
+'느와르':['스포트라이트','단일 치명','단일 260%, HP 30% 이하면 ×1.5'],
+'액션':['퀵 컷','즉발','돌진 연타 220% + 1초 경직 (보스: 가위 게이지 0.5칸)']};
+var MOOD={'코미디':['웃음 트랙','시청률 게이지 +15'],'호러':['오싹함','감속 30%, 2초'],'로맨스':['설렘','필드 캐릭터에게 보호막(최대 HP 6%)'],'SF':['중력장','주변 적을 반응 지점으로 끌어당김'],'느와르':['간파','방어력 -15%, 6초 (주 효과에 바로 적용)'],'액션':['템포','교대 쿨타임 즉시 초기화 + 부착 면역 없음']};
+var CAP={'SF|액션':'스페이스 오페라','SF|호러':'코즈믹 호러','코미디|호러':'블랙코미디','느와르|로맨스':'팜파탈','로맨스|코미디':'로맨틱 코미디','로맨스|액션':'버디 무비','느와르|호러':'스릴러','SF|코미디':'스페이스 시트콤','SF|로맨스':'별의 연인','SF|느와르':'테크 느와르','액션|코미디':'액션 코미디','액션|호러':'슬래셔','느와르|액션':'하드보일드','코미디|느와르':'케이퍼','로맨스|호러':'고딕 로맨스'};
+function cap(a,b){return CAP[a+'|'+b]||CAP[b+'|'+a]}
+var s={m:'호러',t:'SF'};
+function mk(id,key){var el=document.getElementById(id);G.forEach(function(g){var b=document.createElement('button');b.type='button';b.textContent=g;b.setAttribute('aria-pressed','false');b.onclick=function(){s[key]=g;render()};el.appendChild(b)})}
+function render(){[['g1','m'],['g2','t']].forEach(function(p){document.querySelectorAll('#'+p[0]+' button').forEach(function(b){var on=b.textContent===s[p[1]];b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})});
+var o=document.getElementById('out');
+if(s.m===s.t){o.innerHTML='<div class="cap">NO REACTION</div><div class="big">반응 없음</div>같은 장르는 반응하지 않고, 분위기 지속 시간만 8초로 갱신된다.';return}
+var mo=MOOD[s.m],ma=MAIN[s.t];
+o.innerHTML='<div class="cap">자막 · '+cap(s.m,s.t)+'</div><div class="big">'+s.m+' → '+s.t+'</div>'+
+'<b>① 부가 효과 · '+mo[0]+'</b> — '+mo[1]+'<br><b>② 주 효과 · '+ma[0]+' ('+ma[1]+')</b> — '+ma[2]+
+'<br><span style="color:#CFC5AF;font-size:13px">시청률 +12'+(s.m==='코미디'?' +15 (웃음 트랙)':'')+' · 처음 쓰는 반응이면 +5</span>'}
+mk('g1','m');mk('g2','t');
+document.getElementById('swap').onclick=function(){var x=s.m;s.m=s.t;s.t=x;render()};
+render();
+</script>
+</body>
+</html>
