@@ -177,6 +177,9 @@ section{scroll-margin-top:60px}
 .tv .screen .blur{position:absolute;inset:-10%;background-size:cover;background-position:center;filter:blur(18px) brightness(.45) saturate(1.2)}
 .tv .screen .img{position:absolute;inset:0;background-repeat:no-repeat;background-position:center;background-size:contain}
 .tv .screen .img.cover{background-size:cover}
+/* 투명 배경 컷: 캐릭터의 채널 배경 위에 세워 둠 */
+.tv .screen .blur.scene{inset:-2%;filter:blur(1.5px) brightness(.5) saturate(1.1)}
+.tv .screen .img.cut{background-size:auto 95%;background-position:center bottom;filter:drop-shadow(0 8px 16px rgba(0,0,0,.65))}
 .tv .screen .vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55) 100%)}
 .tv .screen .osd{position:absolute;top:12px;right:16px;font-family:Consolas,monospace;font-size:22px;color:var(--crt);text-shadow:0 0 8px rgba(143,230,160,.8);letter-spacing:2px}
 .tv .screen.sw .static{opacity:.9}
@@ -741,15 +744,15 @@ window.addEventListener('scroll',onScroll,{passive:true});window.addEventListene
 /* ---------- TRACK 01 · 캐릭터 채널 ---------- */
 var GC={'코미디':'#D9921C','호러':'#7B5EA7','로맨스':'#C9506F','SF':'#2B8A84','느와르':'#5E574C','액션':'#E1602A'};
 var CAST=[
- {n:'릴리',en:'LILY',role:'주인공 · 고정 파티',img:'images/lily.jpg',fit:'contain',g:'공백(BLANK)',tags:['손목 프린터','녹음 테이프'],
+ {n:'릴리',en:'LILY',role:'주인공 · 고정 파티',img:'images/lily.jpg',fit:'contain',cut:'images/cutout/lily.webp',bg:'images/bg_field.jpg',g:'공백(BLANK)',tags:['손목 프린터','녹음 테이프'],
   d:'우주선에서 사출돼 지구에 불시착했다고 믿는 소녀. 호기심은 많지만 담담하다. 손목형 미니 프린터로 무기를 즉석에서 출력하고, 녹음한 장르에 따라 무기 모양이 바뀐다.',q:'"누구냐고? …그건 나도 궁금해."'},
  {n:'하와',en:'HAWA',role:'초지능 AI · 메인 빌런',img:'images/Hawa.jpg',fit:'cover',g:'',tags:['연구소 방송','녹색 CRT'],
   d:'지구에 남은 유일한 초지능 AI. 연구소 벽을 가득 채운 녹색 화면으로 방송하며 릴리를 비꼰다. 인류를 증오하면서도, 릴리만은 살려 둔다.',q:'"인류가 남긴 쓰레기 더미에 온 걸 환영해, 릴리스."'},
  {n:'미스 맥거핀',en:'MISS McGUFFIN',role:'아카이브 안내자 · 동료',img:'images/mcguffin.jpg',fit:'contain',g:'',tags:['호박색 CRT','서류 가방'],
   d:'머리 대신 CRT 모니터를 단 손바닥만 한 로봇. 장면마다 장르 클리셰를 해설하는 수다스러운 영화광 내레이터. 가방 속은 절대 보여 주지 않는다.',q:'"가방 안에 뭐가 있냐고요? 그걸 모르니까 맥거핀이죠!"'},
- {n:'은막의 스타',en:'SILVER SCREEN STAR',role:'출력 캐릭터 · CH 50',img:'images/star.jpg',fit:'contain',g:'로맨스',tags:['50s 할리우드 원형','필름 릴'],
+ {n:'은막의 스타',en:'SILVER SCREEN STAR',role:'출력 캐릭터 · CH 50',img:'images/star.jpg',fit:'contain',cut:'images/cutout/star.webp',bg:'images/bg_archinve50.jpg',g:'로맨스',tags:['50s 할리우드 원형','필름 릴'],
   d:'아카이브 속 50년대 은막의 원형들을 조합해 물리 세계의 몸에 결합한 존재. 자신이 미디어 속 원형의 조합이라는 걸 알고 있다.',q:'"나는 배우일까, 배역일까?"'},
- {n:'네온 마법소녀',en:'NEON MAGICAL GIRL',role:'출력 캐릭터 · CH 80',img:'images/magical.jpg',fit:'contain',g:'액션',tags:['80s 애니 원형','카세트 별 지팡이'],
+ {n:'네온 마법소녀',en:'NEON MAGICAL GIRL',role:'출력 캐릭터 · CH 80',img:'images/magical.jpg',fit:'contain',cut:'images/cutout/magical.webp',bg:'images/bg_archive80.jpg',g:'액션',tags:['80s 애니 원형','카세트 별 지팡이'],
   d:'카세트가 박힌 별 지팡이를 든 80년대 애니메이션의 원형. 프로토타입 전투 쇼케이스의 첫 파티 멤버.',q:'"변신 장면은 건너뛸게. 이번 화는 액션이거든!"'},
  {n:'에데니언',en:'EDENIAN',role:'적 · 하와가 출력한 생명체',img:'images/edenian.jpg',fit:'contain',g:'',tags:['정찰형','사냥형','보스형'],
   d:'하와가 짓고 싶은 "인간 없는 에덴"의 주민들. 흰 세라믹 외피에 CRT처럼 빛나는 녹색 눈. 귀엽게 생겼지만, 인간을 보면 야생 동물처럼 덤빈다.',q:'⚠ 귀엽다고 다가가지 마세요.'}
@@ -762,8 +765,10 @@ function tune(i,first){
   var sel=chs.children[ch];if(!first&&sel.scrollIntoView&&window.innerWidth<820)sel.scrollIntoView({block:'nearest',inline:'center'});
   $('dial').style.transform='rotate('+(ch*60)+'deg)';
   var apply=function(){
-    $('tvImg').style.backgroundImage='url('+c.img+')';$('tvImg').className='img'+(c.fit==='cover'?' cover':'');$('tvImg').setAttribute('aria-label',c.n);
-    $('tvBlur').style.backgroundImage='url('+c.img+')';$('tvOsd').textContent='CH '+('0'+(ch+1)).slice(-2);
+    var im=$('tvImg'),bl=$('tvBlur');
+    if(c.cut){im.style.backgroundImage='url('+c.cut+')';im.className='img cut';bl.style.backgroundImage='url('+c.bg+')';bl.className='blur scene'}
+    else{im.style.backgroundImage='url('+c.img+')';im.className='img'+(c.fit==='cover'?' cover':'');bl.style.backgroundImage='url('+c.img+')';bl.className='blur'}
+    im.setAttribute('aria-label',c.n);$('tvOsd').textContent='CH '+('0'+(ch+1)).slice(-2);
     var tags=(c.g?'<span class="g" style="--gc:'+(GC[c.g]||'#4a443b')+'">'+c.g+'</span>':'')+c.tags.map(function(t){return '<span>'+t+'</span>'}).join('');
     var w=$('who');w.classList.remove('sw');void w.offsetWidth;w.classList.add('sw');
     w.innerHTML='<div class="role">'+c.role+'</div><h3>'+c.n+'</h3><div class="en">'+c.en+'</div><div class="tags">'+tags+'</div><p>'+c.d+'</p><div class="q">'+c.q+'</div>';
@@ -776,6 +781,7 @@ document.addEventListener('keydown',function(e){
   if(document.getElementById('intro')||coldOn)return;
   var r=$('t1').getBoundingClientRect();if(r.top>window.innerHeight*.6||r.bottom<window.innerHeight*.3)return;
   if(e.key==='ArrowRight'){tune(ch+1);e.preventDefault()}else if(e.key==='ArrowLeft'){tune(ch-1);e.preventDefault()}});
+CAST.forEach(function(c){if(c.cut){var a=new Image();a.src=c.cut}});
 tune(0,true);
 
 /* ---------- TRACK 02 · 채널 가이드 ---------- */
