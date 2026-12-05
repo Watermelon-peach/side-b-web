@@ -36,6 +36,13 @@ nav.toc .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:9px;padding-botto
 nav.toc a{text-decoration:none;color:#D9CFBA;font-size:14px;padding:4px 11px;border-radius:20px;border:1.5px solid transparent}
 nav.toc a:hover{border-color:#D9CFBA}
 nav.toc a b{font-family:Consolas,monospace;color:var(--amber);font-weight:700;margin-right:5px}
+/* 폰: 번호를 숨기고 간격을 줄여 한 줄에. 그래도 넘치면 오른쪽을 흐리게(더 있음 표시) */
+@media (max-width:600px){
+  nav.toc .wrap{gap:0;padding-left:8px;padding-right:8px}
+  nav.toc a{font-size:13.5px;padding:4px 7px}
+  nav.toc a b{display:none}
+}
+nav.toc .wrap.more{-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}
 
 /* sections */
 section.track{padding:64px 0 20px}
@@ -410,5 +417,11 @@ footer .q{color:var(--crt);font-size:14px;letter-spacing:1px;margin:14px 0}
   WORLD SETTING BOOK · 2026.12.01
 </footer>
 
+<script>
+// 목차 줄이 화면보다 넓으면 끝까지 밀기 전까지 오른쪽을 흐리게
+(function(){var w=document.querySelector('nav.toc .wrap');
+function chk(){w.classList.toggle('more',w.scrollLeft+w.clientWidth<w.scrollWidth-2)}
+chk();w.addEventListener('scroll',chk,{passive:true});window.addEventListener('resize',chk);window.addEventListener('load',chk)})();
+</script>
 </body>
 </html>

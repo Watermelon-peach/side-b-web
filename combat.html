@@ -67,6 +67,38 @@ section::after{content:"";display:block;clear:both}
 #out .cap{font-family:Consolas,monospace;color:var(--crt);letter-spacing:2px;font-size:12px}
 #out .big{font-size:20px;font-weight:900;color:var(--amber);margin:2px 0 6px}
 @media (max-width:820px){.wrap{grid-template-columns:minmax(0,1fr);padding:0 16px}nav{position:static;max-height:none;padding-bottom:0}.calc{grid-template-columns:1fr}header h1{font-size:30px}}
+/* 목차 접기: PC에서는 늘 펼침(버튼 숨김), 폰에서는 버튼 하나로 접힘 */
+nav .toc summary{display:none}
+/* 옆으로 미는 도해·표 안내 (넘칠 때만 스크립트가 붙임) */
+.scrollhint{display:none;font-size:12px;color:var(--muted);text-align:right;margin:0 0 4px;letter-spacing:.5px}
+.scrollhint.on{display:block}
+@media (max-width:820px){
+  body{line-height:1.8}
+  nav{padding-top:16px}
+  nav .toc{background:var(--label);border:2px solid var(--ink);border-radius:10px}
+  nav .toc summary{display:flex;justify-content:space-between;align-items:center;list-style:none;cursor:pointer;padding:10px 14px;font-weight:900;font-size:15px}
+  nav .toc summary::-webkit-details-marker{display:none}
+  nav .toc summary::after{content:'펼치기 ▾';font-weight:400;font-size:13px;color:var(--muted)}
+  nav .toc[open] summary::after{content:'접기 ▴'}
+  nav .toc[open]{padding-bottom:8px}
+  nav .toc a{padding:6px 14px;border-left:0;border-top:1px dashed var(--line);font-size:14px}
+  nav .n,h2 .en,.tip .lab{font-size:12px}
+  .new{font-size:11.5px}
+  table{font-size:13.5px}
+  th,td{padding:5px 6px}
+  td.k{white-space:normal}
+  h2{font-size:23px}
+}
+/* 폰: 3열 이상 표는 행마다 카드로 쌓음 (스크립트가 stack 클래스와 칸 이름을 붙임) */
+@media (max-width:600px){
+  table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:auto}
+  table.stack tr:first-child{display:none}
+  table.stack tr{padding:9px 12px 10px;border-bottom:2px solid var(--ink)}
+  table.stack tr:last-child{border-bottom:0}
+  table.stack td{border:0;padding:1px 0}
+  table.stack td:first-child{font-weight:800;font-size:15px;padding-bottom:3px}
+  table.stack td[data-label]::before{content:attr(data-label);display:inline-block;font-size:12px;font-weight:700;color:var(--teal);margin-right:7px}
+}
 </style>
 </head>
 <body>
@@ -87,7 +119,7 @@ section::after{content:"";display:block;clear:both}
 </div></header>
 
 <div class="wrap">
-<nav aria-label="목차">
+<nav aria-label="목차"><details class="toc" open><summary>목차 · 16장</summary>
   <a href="#s0"><span class="n">00</span>이 문서 읽는 법</a>
   <a href="#s1"><span class="n">01</span>용어 사전</a>
   <a href="#s2"><span class="n">02</span>조작과 타이밍</a>
@@ -104,7 +136,7 @@ section::after{content:"";display:block;clear:both}
   <a href="#s13"><span class="n">13</span>노이즈 공략</a>
   <a href="#s14"><span class="n">14</span>사망 · 다시보기 · 챌린지</a>
   <a href="#s15"><span class="n">15</span>새로 정한 세부값</a>
-</nav>
+</details></nav>
 <main>
 
 <section id="s0">
@@ -504,6 +536,18 @@ o.innerHTML='<div class="cap">자막 · '+cap(s.m,s.t)+'</div><div class="big">'
 mk('g1','m');mk('g2','t');
 document.getElementById('swap').onclick=function(){var x=s.m;s.m=s.t;s.t=x;render()};
 render();
+// 폰: 목차는 접어서 시작, 항목을 누르면 다시 접음 / PC: 늘 펼침
+(function(){var d=document.querySelector('nav .toc'),mq=window.matchMedia('(max-width:820px)');
+function fit(){d.open=!mq.matches}fit();(mq.addEventListener?mq.addEventListener('change',fit):mq.addListener(fit));
+d.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){if(mq.matches)d.open=false})})})();
+// 3열 이상 표(병합 칸 없는 것)에 칸 이름을 달아 폰에서 카드로 쌓이게
+[].forEach.call(document.querySelectorAll('table'),function(t){var h=t.rows[0];if(h.cells.length<3||t.querySelector('[rowspan],[colspan]'))return;
+t.classList.add('stack');for(var r=1;r<t.rows.length;r++)for(var c=1;c<t.rows[r].cells.length;c++)t.rows[r].cells[c].setAttribute('data-label',h.cells[c].textContent.trim())});
+// 화면보다 넓은 도해·표 위에 "밀어서 보기" 안내
+(function(){var list=[].slice.call(document.querySelectorAll('.figsc,.tw'));
+list.forEach(function(el){var h=document.createElement('div');h.className='scrollhint';h.textContent='← 옆으로 밀어서 보기 →';el.parentNode.insertBefore(h,el);el._hint=h});
+function chk(){list.forEach(function(el){el._hint.classList.toggle('on',el.scrollWidth>el.clientWidth+2)})}
+chk();window.addEventListener('resize',chk);window.addEventListener('load',chk)})();
 </script>
 </body>
 </html>
