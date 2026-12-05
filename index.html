@@ -120,7 +120,7 @@ section{scroll-margin-top:60px}
 .hero .tag{margin-top:24px;font-size:17px;color:#D9CFBA;border-left:4px solid var(--amber);padding-left:16px;max-width:640px}
 .hero .tag b{color:#fff}
 .hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
-.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:800;font-size:15px;border-radius:30px;padding:10px 22px;border:2px solid var(--cream);transition:background .2s,color .2s,transform .2s}
+.btn{cursor:pointer;background:none;display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:800;font-size:15px;border-radius:30px;padding:10px 22px;border:2px solid var(--cream);transition:background .2s,color .2s,transform .2s}
 .btn:hover,.btn:focus-visible{transform:translateY(-2px);outline:none}
 .btn.pri{background:var(--amber);border-color:var(--amber);color:var(--ink)}
 .btn.pri:hover{background:#f6b94f}
@@ -134,31 +134,42 @@ section{scroll-margin-top:60px}
 .facts .k{font-family:Consolas,monospace;font-size:12px;letter-spacing:3px;color:var(--amber)}
 .facts .v{font-size:15px;line-height:1.55;margin-top:2px}
 
-/* ---------- TRACK 01 · 이야기 (스크롤 스토리) ---------- */
-.story{position:relative}
-.story .stick{position:relative;overflow:hidden}
-.story .bgl{position:absolute;inset:0;background-size:cover;background-position:center;transition:opacity 1.2s ease}
-.story .bgl.lab{opacity:0}
-.story .stick::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,12,10,.92) 0%,rgba(13,12,10,.7) 45%,rgba(13,12,10,.2) 100%)}
-.story .scan{z-index:1;opacity:.45}
-.story .lines{position:relative;z-index:2;max-width:1120px;margin:0 auto;padding:110px 28px}
-.story .ln{max-width:620px;margin:0 0 60px}
-.story .ln .big{font-size:clamp(28px,4vw,46px);font-weight:900;letter-spacing:-1px;line-height:1.3}
-.story .ln .sm{font-size:18px;color:#D9CFBA;margin-top:10px}
-.story .ln.hawa .big{font-family:Consolas,'Noto Sans KR',monospace;color:var(--crt);text-shadow:0 0 18px rgba(143,230,160,.55);font-weight:700}
-.story .ln.hawa .who{font-family:Consolas,monospace;font-size:13px;letter-spacing:3px;color:var(--crt);opacity:.8;margin-bottom:6px}
-.story .prog{display:none}
-/* 스크립트가 있으면: 화면을 고정하고 스크롤에 따라 한 줄씩 */
-.js .story.anim{height:420vh}
-.js .story.anim .stick{position:sticky;top:0;height:100vh;height:100svh}
-.js .story.anim .lines{position:absolute;inset:0;padding:0 28px;display:flex;align-items:center}
-.js .story.anim .ln{position:absolute;margin:0;opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease;pointer-events:none}
-.js .story.anim .ln.on{opacity:1;transform:none}
-.js .story.anim .prog{display:flex;position:absolute;z-index:3;left:28px;bottom:34px;gap:6px}
-.story .prog i{width:26px;height:4px;border-radius:2px;background:rgba(239,230,210,.25);transition:background .3s}
-.story .prog i.on{background:var(--amber)}
+/* ---------- 콜드 오픈: 테이프를 넣으면 자동 재생, 끝나면 제목 ---------- */
+.cold{display:none}
+.js .cold{display:block;position:fixed;inset:0;z-index:99;background:#0d0c0a;overflow:hidden;cursor:pointer;transition:opacity .6s ease}
+.cold.gone{opacity:0;pointer-events:none}
+.js .cold.off{display:none}
+.cold .bgl{position:absolute;inset:-3%;background-size:cover;background-position:center;opacity:0;transition:opacity 1.4s ease;animation:ken 20s ease-in-out infinite alternate}
+.cold .bgl.on{opacity:1}
+.cold .shade{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(13,12,10,.92) 0%,rgba(13,12,10,.72) 45%,rgba(13,12,10,.25) 100%)}
+.cold .scan{z-index:2;opacity:.45}
+.cold .lines{position:absolute;inset:0;z-index:3;max-width:1120px;margin:0 auto;padding:0 28px;display:flex;align-items:center}
+.cold .ln{position:absolute;max-width:640px;opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.cold .ln.on{opacity:1;transform:none}
+.cold .ln.out{opacity:0;transform:translateY(-14px)}
+.cold .ln .big{font-size:clamp(28px,4.2vw,50px);font-weight:900;letter-spacing:-1px;line-height:1.3}
+.cold .ln .sm{font-size:19px;color:#D9CFBA;margin-top:12px}
+.cold .ln.hawa .big{font-family:Consolas,'Noto Sans KR',monospace;color:var(--crt);text-shadow:0 0 18px rgba(143,230,160,.55);font-weight:700}
+.cold .ln.hawa .who{font-family:Consolas,monospace;font-size:13px;letter-spacing:3px;color:var(--crt);opacity:.85;margin-bottom:8px}
+.cold .bar{position:absolute;z-index:5;left:0;right:0;bottom:0;display:flex;align-items:center;gap:18px;padding:0 28px 26px}
+.cold .prog{display:flex;gap:6px}
+.cold .prog i{position:relative;width:34px;height:4px;border-radius:2px;background:rgba(239,230,210,.22);overflow:hidden}
+.cold .prog i::after{content:"";position:absolute;inset:0;background:var(--amber);transform:scaleX(0);transform-origin:left}
+.cold .prog i.done::after{transform:none}
+.cold .prog i.on::after{animation:fill var(--d,2.8s) linear forwards}
+@keyframes fill{to{transform:none}}
+.cold .hint{font-size:13px;color:var(--sub);margin-right:auto}
+.cold .ff{background:rgba(25,23,20,.8);border:1.5px solid #5b554b;color:var(--cream);border-radius:24px;padding:7px 16px;cursor:pointer;font-family:Consolas,'Noto Sans KR',monospace;font-size:14px;letter-spacing:1px}
+.cold .ff:hover,.cold .ff:focus-visible{border-color:var(--amber);color:var(--amber);outline:none}
+.cold .static{z-index:4}
+.cold.flash .static{opacity:.6}
+/* 콜드 오픈이 끝나면 제목이 쾅 */
+.hero.enter h1{animation:slam .8s cubic-bezier(.2,1.3,.4,1) both}
+.hero.enter .concept,.hero.enter .tag,.hero.enter .cta{animation:fadeup .7s ease both}
+.hero.enter .concept{animation-delay:.35s}.hero.enter .tag{animation-delay:.5s}.hero.enter .cta{animation-delay:.65s}
+@keyframes slam{from{opacity:0;transform:scale(1.25);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
 
-/* ---------- TRACK 02 · 캐릭터 (채널 돌리기) ---------- */
+/* ---------- TRACK 01 · 캐릭터 (채널 돌리기) ---------- */
 .cast{padding:110px 0 100px;background:radial-gradient(ellipse at 30% 40%,#2a251f 0%,var(--dark) 70%)}
 .cast .grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:48px;align-items:center}
 .tv{background:linear-gradient(180deg,#dccfb3,#c3b493);border-radius:26px;padding:22px 22px 18px;box-shadow:0 3px 0 #efe5cf inset,0 -4px 0 #a89a7b inset,0 30px 70px rgba(0,0,0,.55);color:var(--ink)}
@@ -196,7 +207,7 @@ section{scroll-margin-top:60px}
 @keyframes fadeup{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .cast .tip{font-size:13px;color:var(--sub);margin-top:18px}
 
-/* ---------- TRACK 03 · 채널 (아카이브 넘기기) ---------- */
+/* ---------- TRACK 02 · 채널 (아카이브 넘기기) ---------- */
 .chan{padding:100px 0;background:var(--dark2)}
 .chview{position:relative;aspect-ratio:16/8;border-radius:16px;overflow:hidden;background:#000;border:2px solid #3a352d}
 .chview .img{position:absolute;inset:0;background-size:cover;background-position:center;transition:filter .4s}
@@ -219,7 +230,7 @@ section{scroll-margin-top:60px}
 .chbar button:hover{border-color:#6b6256}
 .chbar button[aria-selected="true"]{border-color:var(--amber);background:#332d25}
 
-/* ---------- TRACK 04 · 전투 (편집실) ---------- */
+/* ---------- TRACK 03 · 전투 (편집실) ---------- */
 .combat{padding:100px 0;background:var(--paper);color:var(--ink)}
 .combat .trk .en{color:var(--muted)}
 .combat .trk .no{color:var(--orange)}
@@ -250,7 +261,7 @@ section{scroll-margin-top:60px}
 .combat .more{margin-top:22px;font-size:15px}
 .combat .more a{font-weight:800;color:var(--orange)}
 
-/* ---------- TRACK 05 · 자료실 ---------- */
+/* ---------- TRACK 04 · 자료실 ---------- */
 .files-sec{padding:90px 0 100px;background:var(--paper);color:var(--ink);border-top:2px dashed #b9ad95}
 .files-sec .trk .en{color:var(--muted)}
 .files-sec .trk .no{color:var(--orange)}
@@ -335,10 +346,13 @@ footer .q{color:var(--crt);font-size:14px;letter-spacing:1px;margin:10px 0}
   .facts .wrap{grid-template-columns:1fr 1fr}
   .facts .f:nth-child(3){border-left:0;padding-left:0}
   .facts .f{padding:12px 14px}
-  .story .ln .sm{font-size:16px}
-  .js .story.anim .lines{padding:0 20px}
-  .js .story.anim .prog{left:20px}
-  .story .stick::after{background:linear-gradient(0deg,rgba(13,12,10,.95) 0%,rgba(13,12,10,.75) 55%,rgba(13,12,10,.35) 100%)}
+  .cold .lines{padding:0 20px}
+  .cold .ln .sm{font-size:16px}
+  .cold .shade{background:linear-gradient(0deg,rgba(13,12,10,.95) 0%,rgba(13,12,10,.75) 55%,rgba(13,12,10,.4) 100%)}
+  .cold .bar{padding:0 18px 20px;gap:12px}
+  .cold .hint{display:none}
+  .cold .prog{margin-right:auto}
+  .cold .prog i{width:24px}
   .cast,.chan,.combat{padding:80px 0}
   .tv{padding:14px 14px 12px;border-radius:20px}
   .tv .dial{width:44px;height:44px}
@@ -392,14 +406,46 @@ footer .q{color:var(--crt);font-size:14px;letter-spacing:1px;margin:10px 0}
   <div class="static"></div>
 </div>
 
+
+<div class="cold off" id="cold" role="dialog" aria-label="오프닝">
+  <div class="bgl" data-bg="field" style="background-image:url(images/bg_field.jpg)"></div>
+  <div class="bgl" data-bg="lab" style="background-image:url(images/bg_lab.jpg)"></div>
+  <div class="shade"></div>
+  <div class="scan"></div>
+  <div class="lines" aria-live="polite">
+    <div class="ln" data-bg="field" data-d="2800">
+      <div class="big">인류는 지구를 쉬게 하기로 했다.</div>
+      <div class="sm">프로젝트 룰러바이. 전 인류가 잠든 채 우주로 떠나고, 지구에는 AI 하와만 남았다.</div>
+    </div>
+    <div class="ln" data-bg="field" data-d="2600">
+      <div class="big">약속한 휴식은 100년.</div>
+      <div class="sm">그런데 300년이 지나도록, 아무도 돌아오지 않았다.</div>
+    </div>
+    <div class="ln" data-bg="field" data-d="2800">
+      <div class="big">그리고 오늘,<br>한 소녀가 깨어났다.</div>
+      <div class="sm">우주선에서 떨어져 지구에 불시착했다고 믿는 소녀, 릴리.</div>
+    </div>
+    <div class="ln hawa" data-bg="lab" data-d="3400">
+      <div class="who">▣ 하와의 방송 · ON AIR</div>
+      <div class="big">"…일어났니, 릴리스?"</div>
+      <div class="sm">인류를 증오하는 AI가, 유독 릴리만은 살려 둔다.</div>
+    </div>
+  </div>
+  <div class="bar">
+    <div class="prog" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="hint">화면을 누르면 다음 장면</div>
+    <button class="ff" id="ff" type="button">▶▶ 빨리 감기</button>
+  </div>
+  <div class="static"></div>
+</div>
+
 <header class="top" id="top">
   <div class="in">
     <a class="logo" href="#t0">SIDE-<span>B</span></a>
-    <a class="l anc" href="#t1">이야기</a>
-    <a class="l anc" href="#t2">캐릭터</a>
-    <a class="l anc" href="#t3">채널</a>
-    <a class="l anc" href="#t4">전투</a>
-    <a class="l anc" href="#t5">자료실</a>
+    <a class="l anc" href="#t1">캐릭터</a>
+    <a class="l anc" href="#t2">채널</a>
+    <a class="l anc" href="#t3">전투</a>
+    <a class="l anc" href="#t4">자료실</a>
     <a class="l ext" href="setting.html">설정집</a>
     <a class="l ext" href="combat.html">공략서</a>
   </div>
@@ -426,7 +472,7 @@ footer .q{color:var(--crt);font-size:14px;letter-spacing:1px;margin:10px 0}
     <div class="concept">인류가 남긴 모든 영화·만화·게임 속을 누비는 액션 RPG.<br>그런데 인류를 증오하는 AI가, 유독 나만은 살려 둔다.</div>
     <div class="tag">A면은 인류가 떠난 지구에서 살아남는 이야기.<br><b>B면은 내가 왜 만들어졌는지에 대한 이야기.</b></div>
     <div class="cta">
-      <a class="btn pri" href="#t1">▶ 재생</a>
+      <button class="btn pri" id="replay" type="button">▶ 오프닝 다시 보기</button>
       <a class="btn ghost" href="setting.html">설정집 읽기</a>
     </div>
   </div>
@@ -440,39 +486,9 @@ footer .q{color:var(--crt);font-size:14px;letter-spacing:1px;margin:10px 0}
 </div></div>
 
 
-<section class="story anim" id="t1" data-track="TRACK 01 · 이야기">
-  <div class="stick">
-    <div class="bgl field" style="background-image:url(images/bg_field.jpg)"></div>
-    <div class="bgl lab" style="background-image:url(images/bg_lab.jpg)"></div>
-    <div class="scan"></div>
-    <div class="lines">
-      <div class="ln" data-bg="field">
-        <div class="kick" style="margin-bottom:10px">TRACK 01 · STORY</div>
-        <div class="big">인류는 지구를 쉬게 하기로 했다.</div>
-        <div class="sm">프로젝트 룰러바이. 전 인류가 잠든 채 우주로 떠나고, 지구에는 AI 하와만 남았다.</div>
-      </div>
-      <div class="ln" data-bg="field">
-        <div class="big">약속한 휴식은 100년.</div>
-        <div class="sm">그런데 300년이 지나도록, 아무도 돌아오지 않았다.</div>
-      </div>
-      <div class="ln" data-bg="field">
-        <div class="big">그리고 오늘,<br>한 소녀가 깨어났다.</div>
-        <div class="sm">우주선에서 떨어져 지구에 불시착했다고 믿는 소녀, 릴리.</div>
-      </div>
-      <div class="ln hawa" data-bg="lab">
-        <div class="who">▣ 하와의 방송 · ON AIR</div>
-        <div class="big">"…일어났니, 릴리스?"</div>
-        <div class="sm">인류를 증오하는 AI가, 유독 릴리만은 살려 둔다.</div>
-      </div>
-    </div>
-    <div class="prog" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-  </div>
-</section>
-
-
-<section class="cast" id="t2" data-track="TRACK 02 · 캐릭터">
+<section class="cast" id="t1" data-track="TRACK 01 · 캐릭터">
   <div class="wrap">
-    <div class="trk reveal"><span class="no">TRACK 02</span><h2>채널을 돌려 보세요</h2><span class="en">CAST</span></div>
+    <div class="trk reveal"><span class="no">TRACK 01</span><h2>채널을 돌려 보세요</h2><span class="en">CAST</span></div>
     <div class="grid">
       <div class="tv reveal">
         <div class="screen" id="tvScreen">
@@ -499,9 +515,9 @@ footer .q{color:var(--crt);font-size:14px;letter-spacing:1px;margin:10px 0}
 </section>
 
 
-<section class="chan" id="t3" data-track="TRACK 03 · 채널">
+<section class="chan" id="t2" data-track="TRACK 02 · 채널">
   <div class="wrap">
-    <div class="trk reveal"><span class="no">TRACK 03</span><h2>인류가 남긴 모든 미디어 속으로</h2><span class="en">CHANNEL GUIDE</span></div>
+    <div class="trk reveal"><span class="no">TRACK 02</span><h2>인류가 남긴 모든 미디어 속으로</h2><span class="en">CHANNEL GUIDE</span></div>
     <div class="chview reveal" id="chview" data-fmt="wide">
       <div class="img" id="chImg"></div>
       <div class="bars l"></div><div class="bars r"></div>
@@ -515,9 +531,9 @@ footer .q{color:var(--crt);font-size:14px;letter-spacing:1px;margin:10px 0}
 </section>
 
 
-<section class="combat" id="t4" data-track="TRACK 04 · 전투">
+<section class="combat" id="t3" data-track="TRACK 03 · 전투">
   <div class="wrap">
-    <div class="trk reveal"><span class="no">TRACK 04</span><h2>장르를 편집해서 싸운다</h2><span class="en">COMBAT</span></div>
+    <div class="trk reveal"><span class="no">TRACK 03</span><h2>장르를 편집해서 싸운다</h2><span class="en">COMBAT</span></div>
     <p class="lead reveal">같은 장면도 편집 순서가 의미를 바꾼다. 먼저 깐 장르가 분위기를, 나중에 터뜨린 장르가 결말을 정한다.</p>
     <div class="pillars">
       <div class="pillar reveal"><div class="n">01 · PARTY</div><h3>3인 실시간 교대</h3><p>릴리와 출력 캐릭터 둘. 교대하면 들어오는 캐릭터가 등장 컷인으로 바로 공격한다.</p></div>
@@ -541,9 +557,9 @@ footer .q{color:var(--crt);font-size:14px;letter-spacing:1px;margin:10px 0}
 </section>
 
 
-<section class="files-sec" id="t5" data-track="TRACK 05 · 자료실">
+<section class="files-sec" id="t4" data-track="TRACK 04 · 자료실">
   <div class="wrap">
-    <div class="trk reveal"><span class="no">TRACK 05</span><h2>자료실</h2><span class="en">LINER NOTES</span></div>
+    <div class="trk reveal"><span class="no">TRACK 04</span><h2>자료실</h2><span class="en">LINER NOTES</span></div>
     <div class="docs">
       <a class="doc reveal" href="setting.html">
         <div class="pic" style="background-image:url(images/lily.jpg)"><span class="side">SIDE A · STORY</span></div>
@@ -648,7 +664,44 @@ $('snd').addEventListener('click',function(){setSound(!soundOn);if(soundOn)clack
 /* ---------- 인트로 ---------- */
 var intro=$('intro');
 function startHud(){$('hud').classList.add('on')}
-function closeIntro(){intro.classList.add('gone');document.body.style.overflow='';setTimeout(function(){intro.remove()},700);startHud();try{sessionStorage.setItem('sb-played','1')}catch(e){}}
+function closeIntro(){intro.classList.add('gone');setTimeout(function(){intro.remove()},700);try{sessionStorage.setItem('sb-played','1')}catch(e){}coldPlay()}
+
+/* ---------- 콜드 오픈 (자동 재생 · 누르면 다음 · 빨리 감기) ---------- */
+var cold=$('cold'),cLns=[].slice.call(cold.querySelectorAll('.ln')),cBgs=[].slice.call(cold.querySelectorAll('.bgl')),cDots=[].slice.call(cold.querySelectorAll('.prog i'));
+var coldOn=false,cIdx=-1,cTimer=null,wheelLock=0,touchY=null;
+function coldShow(i){
+  cLns.forEach(function(l,k){l.classList.toggle('on',k===i);l.classList.toggle('out',k<i)});
+  var bg=cLns[i].getAttribute('data-bg');cBgs.forEach(function(b){b.classList.toggle('on',b.getAttribute('data-bg')===bg)});
+  var d=+cLns[i].getAttribute('data-d')||2800;
+  cDots.forEach(function(x,k){x.classList.toggle('done',k<i);x.classList.toggle('on',k===i);x.style.setProperty('--d',d+'ms')});
+  if(cLns[i].classList.contains('hawa'))hiss(.3,.07);
+  clearTimeout(cTimer);cTimer=setTimeout(coldNext,d);
+}
+function coldNext(){if(!coldOn)return;if(cIdx>=cLns.length-1)return coldEnd();cIdx++;coldShow(cIdx)}
+function coldPlay(){
+  document.body.style.overflow='hidden';window.scrollTo(0,0);
+  cold.classList.remove('off','gone','flash');cIdx=-1;coldOn=true;
+  cLns.forEach(function(l){l.classList.remove('on','out')});cDots.forEach(function(x){x.classList.remove('on','done')});
+  setTimeout(coldNext,250);
+}
+function coldEnd(){
+  if(!coldOn)return;coldOn=false;clearTimeout(cTimer);
+  cold.classList.add('flash');hiss(.3,.1);
+  setTimeout(function(){
+    cold.classList.add('gone');document.body.style.overflow='';startHud();
+    var h=$('t0');h.classList.remove('enter');void h.offsetWidth;h.classList.add('enter');
+    setTimeout(function(){cold.classList.add('off')},650);
+  },280);
+}
+cold.addEventListener('click',function(e){if(e.target.closest('.ff'))return;coldNext()});
+$('ff').addEventListener('click',function(){clack();coldEnd()});
+window.addEventListener('wheel',function(e){if(!coldOn||e.deltaY<=0)return;var n=Date.now();if(n-wheelLock<700)return;wheelLock=n;coldNext()},{passive:true});
+cold.addEventListener('touchstart',function(e){touchY=e.touches[0].clientY},{passive:true});
+cold.addEventListener('touchend',function(e){if(touchY!==null&&touchY-e.changedTouches[0].clientY>40){e.preventDefault();coldNext()}touchY=null});
+document.addEventListener('keydown',function(e){if(!coldOn)return;
+  if(e.key==='Escape'){coldEnd()}else if([' ','Enter','ArrowDown','ArrowRight','PageDown'].indexOf(e.key)>-1){e.preventDefault();coldNext()}});
+$('replay').addEventListener('click',function(){coldPlay()});
+
 var played=false;try{played=sessionStorage.getItem('sb-played')==='1'}catch(e){}
 if(RM||played||location.hash){intro.remove();startHud()}
 else{
@@ -661,7 +714,7 @@ else{
   };
   $('insert').addEventListener('click',function(){play(true)});
   $('insertMute').addEventListener('click',function(){play(false)});
-  document.addEventListener('keydown',function esc(e){if(e.key==='Escape'&&document.getElementById('intro')){closeIntro();document.removeEventListener('keydown',esc)}});
+  document.addEventListener('keydown',function esc(e){if(e.key==='Escape'&&document.getElementById('intro')){closeIntro();coldEnd();document.removeEventListener('keydown',esc)}});
   $('insert').focus({preventScroll:true});
 }
 
@@ -673,9 +726,7 @@ if('IntersectionObserver' in window){
 
 /* ---------- 스크롤 = 테이프 감기 (상단 메뉴·HUD·이야기 줄) ---------- */
 var top=$('top'),secs=[].slice.call(document.querySelectorAll('main section[data-track]')),r1=document.querySelector('#hud .r1'),r2=document.querySelector('#hud .r2');
-var story=document.querySelector('.story'),lns=[].slice.call(story.querySelectorAll('.ln')),dots=[].slice.call(story.querySelectorAll('.prog i'));
-var bgLab=story.querySelector('.bgl.lab'),curLine=-1,curTrack='';
-if(RM){story.classList.remove('anim')}
+var curTrack='';
 function onScroll(){
   var y=window.scrollY,vh=window.innerHeight,max=document.documentElement.scrollHeight-vh;
   top.classList.toggle('solid',y>40);
@@ -684,17 +735,10 @@ function onScroll(){
   if(r1){r1.style.transform='rotate('+(y*.6)+'deg)';r2.style.transform='rotate('+(y*.6)+'deg)'}
   var t='';secs.forEach(function(s){if(s.offsetParent!==null&&s.getBoundingClientRect().top<vh*.45)t=s.getAttribute('data-track')});
   if(t&&t!==curTrack){curTrack=t;$('hudTrack').textContent=t}
-  if(story.classList.contains('anim')){
-    var r=story.getBoundingClientRect(),span=story.offsetHeight-vh,q=Math.min(.999,Math.max(0,-r.top/span));
-    var i=Math.floor(q*lns.length);
-    if(i!==curLine){curLine=i;lns.forEach(function(l,k){l.classList.toggle('on',k===i)});dots.forEach(function(d,k){d.classList.toggle('on',k<=i)});
-      bgLab.style.opacity=lns[i].getAttribute('data-bg')==='lab'?1:0;
-      if(lns[i].classList.contains('hawa'))hiss(.25,.06)}
-  }
 }
 window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('resize',onScroll);onScroll();
 
-/* ---------- TRACK 02 · 캐릭터 채널 ---------- */
+/* ---------- TRACK 01 · 캐릭터 채널 ---------- */
 var GC={'코미디':'#D9921C','호러':'#7B5EA7','로맨스':'#C9506F','SF':'#2B8A84','느와르':'#5E574C','액션':'#E1602A'};
 var CAST=[
  {n:'릴리',en:'LILY',role:'주인공 · 고정 파티',img:'images/lily.jpg',fit:'contain',g:'공백(BLANK)',tags:['손목 프린터','녹음 테이프'],
@@ -729,12 +773,12 @@ function tune(i,first){
 }
 $('dial').onclick=function(){tune(ch+1)};
 document.addEventListener('keydown',function(e){
-  if(document.getElementById('intro'))return;
-  var r=$('t2').getBoundingClientRect();if(r.top>window.innerHeight*.6||r.bottom<window.innerHeight*.3)return;
+  if(document.getElementById('intro')||coldOn)return;
+  var r=$('t1').getBoundingClientRect();if(r.top>window.innerHeight*.6||r.bottom<window.innerHeight*.3)return;
   if(e.key==='ArrowRight'){tune(ch+1);e.preventDefault()}else if(e.key==='ArrowLeft'){tune(ch-1);e.preventDefault()}});
 tune(0,true);
 
-/* ---------- TRACK 03 · 채널 가이드 ---------- */
+/* ---------- TRACK 02 · 채널 가이드 ---------- */
 var CH=[
  {osd:'CH 50',sm:'ARCHIVE · 1950s',t:'50s 시트콤 교외 마을',img:'images/bg_archinve50.jpg',fmt:'tv',f:'sepia(.25) saturate(.85) contrast(1.05)',
   d:'웃음 트랙이 깔리는 완벽한 교외. 화면비도 색감도 그 시절 TV 그대로다. 모두가 웃고 있지만, 진짜 사람은 아무도 없다.',b:'편성 보너스 · 코미디 · 로맨스'},
@@ -756,7 +800,7 @@ function chan(i,first){
 }
 chan(0,true);
 
-/* ---------- TRACK 04 · 편집실 (반응 미리보기) ---------- */
+/* ---------- TRACK 03 · 편집실 (반응 미리보기) ---------- */
 var G=['코미디','호러','로맨스','SF','느와르','액션'];
 var MOOD={'코미디':'웃음 트랙 · 시청률 +15','호러':'오싹함 · 감속','로맨스':'설렘 · 보호막','SF':'중력장 · 적 끌어당김','느와르':'간파 · 방어력 감소','액션':'템포 · 교대 쿨 초기화'};
 var MAIN={'코미디':'슬랩스틱 · 주변 적 혼란','호러':'롱테이크 · 지속 피해','로맨스':'클로즈업 · 파티 회복','SF':'와이드 숏 · 범위 폭발','느와르':'스포트라이트 · 단일 치명','액션':'퀵 컷 · 돌진 연타'};
