@@ -283,6 +283,8 @@ section{scroll-margin-top:60px}
 .file b{display:block;font-size:16px}
 .file span{font-size:13.5px;color:var(--muted)}
 .note{font-size:14px;color:var(--muted);margin-top:12px}
+.chlab{font-family:Consolas,monospace;font-size:13px;letter-spacing:4px;color:var(--orange);font-weight:700;margin:38px 0 0}
+.files.ch{grid-template-columns:1fr 1fr;margin-top:12px}
 
 /* ---------- 테이프 끝 · B면으로 뒤집기 ---------- */
 .end{padding:110px 0 120px;text-align:center;background:radial-gradient(ellipse at center,#26221d 0%,var(--dark) 70%)}
@@ -368,7 +370,7 @@ footer .q{color:var(--crt);font-size:14px;letter-spacing:1px;margin:10px 0}
   .chview .cap p{font-size:15px}
   .chbar{grid-template-columns:1fr 1fr}
   .edit{padding:18px}
-  .docs,.files{grid-template-columns:1fr}
+  .docs,.files,.files.ch{grid-template-columns:1fr}
   .bgrid{grid-template-columns:1fr}
   .lock{grid-template-columns:1fr}
   .deckhud{right:10px;bottom:10px;padding:6px 8px 6px 10px;gap:8px}
@@ -589,6 +591,11 @@ footer .q{color:var(--crt);font-size:14px;letter-spacing:1px;margin:10px 0}
     </div>
     <p class="note">기획서 세 개에는 반전(B면)이 접기 없이 들어 있습니다.</p>
     
+    <div class="chlab reveal">■ ON AIR · 공식 계정</div>
+    <div class="files ch reveal">
+      <a class="file" href="https://www.youtube.com/@game_SIDE-B" target="_blank" rel="noopener"><b>YouTube · @game_SIDE-B</b><span>개발일지 · 전투 시연 · 사운드트랙</span></a>
+      <a class="file" href="https://www.instagram.com/staticvoid.inc/" target="_blank" rel="noopener"><b>Instagram · STATIC VOID Inc.</b><span>스태틱 보이드 공식 계정</span></a>
+    </div>
   </div>
 </section>
 
