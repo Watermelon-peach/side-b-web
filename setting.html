@@ -59,7 +59,9 @@ p{margin:0 0 14px}
 .cap{font-size:13.5px;color:var(--muted);margin:7px 0 18px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-@media (max-width:720px){.grid2,.grid3{grid-template-columns:1fr}}
+.grid7{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
+.grid7 .cap{font-size:12.5px}
+@media (max-width:720px){.grid2,.grid3{grid-template-columns:1fr}.grid7{grid-template-columns:repeat(4,1fr)}}
 .card{background:var(--label);border:2px solid var(--ink);border-radius:12px;padding:16px 18px}
 .card h4{margin:0 0 6px;font-size:17px;font-weight:900}
 .card p{font-size:15.5px;line-height:1.75;margin:0}
@@ -356,6 +358,19 @@ footer .q{color:var(--crt);font-size:14px;letter-spacing:1px;margin:14px 0}
   <p>그래서 호러를 깔고 SF로 터뜨리면 느려진 적들 위로 폭발이 일어나고, SF를 깔고 호러로 터뜨리면 한데 모인 적들이 천천히 공포에 잠긴다. 두 경우 모두 화면엔 '코즈믹 호러'라는 자막이 뜬다. 스페이스 오페라, 블랙코미디, 팜파탈 같은 이름들은 이렇게 장르 쌍마다 붙는 자막이다.</p>
   <p>동료들은 엔딩 크레딧처럼 역할이 나뉜다. 장르를 넓게 깔아 두는 <b>연출</b>, 교대해 들어오며 반응을 터뜨리는 <b>편집</b>, 끝까지 남아 마무리하는 <b>주연</b>. 배우마다 정해진 <b>분량</b>이 있어서, 제 몫만큼 싸우고 물러나야 다음 동료의 등장에 장르가 실린다. 필살기는 팀이 함께 쓰는 <b>시청률 게이지</b>로 쓴다. 같은 반응만 되풀이하면 시청자가 질려서 게이지가 잘 오르지 않는다.</p>
   <p>릴리만은 장르가 없는 <b>공백</b>이다. 대신 싸우러 나가기 전에 장르 하나를 빈 테이프에 <b>녹음</b>해 간다. 그러면 손목 프린터로 찍어 내는 무기 모양도 바뀐다. 평소엔 반투명한 와이어프레임 칼날, 호러를 녹음하면 낫, SF는 광선총, 코미디는 거대한 뿅망치. 녹음할 수 있는 장르는 이야기가 진행될수록 하나씩 늘어난다.</p>
+  <div class="grid2">
+    <div><div class="img" style="aspect-ratio:1/1;background-image:url(images/weapon_print_lily.jpg);background-position:center top"></div><p class="cap">카세트 창 속 테이프가 돌면, 손목 노즐에서 무기가 한 층씩 찍혀 나온다. 다 찍히면 손에 쥐고 싸운다.</p></div>
+    <div><div class="img" style="aspect-ratio:1/1;background-image:url(images/weapon_printer.jpg)"></div><p class="cap">손목형 미니 프린터. 동면 승무원 점프슈트와 같은 크림·주황색이다.</p></div>
+  </div>
+  <div class="grid7">
+    <div><div class="img" style="aspect-ratio:1/1;background-image:url(images/weapon_blank.jpg)"></div><p class="cap"><b style="color:var(--ink)">공백</b> · 와이어프레임 칼날</p></div>
+    <div><div class="img" style="aspect-ratio:1/1;background-image:url(images/weapon_comedy.jpg)"></div><p class="cap"><b style="color:var(--ink)">코미디</b> · 뿅망치</p></div>
+    <div><div class="img" style="aspect-ratio:1/1;background-image:url(images/weapon_horror.jpg)"></div><p class="cap"><b style="color:var(--ink)">호러</b> · 낫</p></div>
+    <div><div class="img" style="aspect-ratio:1/1;background-image:url(images/weapon_romance.jpg)"></div><p class="cap"><b style="color:var(--ink)">로맨스</b> · 장미 채찍</p></div>
+    <div><div class="img" style="aspect-ratio:1/1;background-image:url(images/weapon_sf.jpg)"></div><p class="cap"><b style="color:var(--ink)">SF</b> · 광선총</p></div>
+    <div><div class="img" style="aspect-ratio:1/1;background-image:url(images/weapon_noir.jpg)"></div><p class="cap"><b style="color:var(--ink)">느와르</b> · 플래시 카메라</p></div>
+    <div><div class="img" style="aspect-ratio:1/1;background-image:url(images/weapon_action.jpg)"></div><p class="cap"><b style="color:var(--ink)">액션</b> · 야구 배트</p></div>
+  </div>
   <p>릴리의 역할은 <b>대역</b>이다. 그날 팀에 비어 있는 자리가 연출이든 편집이든 주연이든, 대본에 적힌 그대로 빈틈없이 해낸다. 다만 대본 밖의 한 수는 없다. 그건 출력된 동료들의 몫이다. 동료들은 저마다 규칙 하나를 슬쩍 깨는 <b>애드리브</b>를 가졌다. 대역은 대본대로, 배우는 애드리브.</p>
   <table>
     <tr><th>동료</th><th>장르 · 역할</th><th>애드리브</th></tr>
